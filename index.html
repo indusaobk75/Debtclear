@@ -46,7 +46,6 @@
       padding: 16px 14px 64px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -173,7 +172,6 @@
     .sync-dot.syncing { background: #f59e0b; }
     .sync-dot.err { background: #ef4444; }
 
-    /* Overdue Banner */
     .overdue-banner {
       background: #fef2f2;
       border: 1.5px solid #fca5a5;
@@ -210,7 +208,6 @@
       gap: 8px;
     }
 
-    /* KPI Summary */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -248,7 +245,6 @@
     .text-warning { color: var(--warning); }
     .text-primary { color: var(--primary); }
 
-    /* Tabs */
     .tabs {
       display: flex;
       gap: 6px;
@@ -273,7 +269,6 @@
       color: #fff;
     }
 
-    /* Filter Bar */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -292,7 +287,6 @@
     .input:focus, .select:focus { border-color: var(--primary); }
     .filter-bar .input { flex: 1; min-width: 200px; }
 
-    /* Loan Cards */
     .loan-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -399,7 +393,6 @@
       gap: 7px;
     }
 
-    /* Tables */
     .card-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -427,7 +420,6 @@
       background: var(--surface-alt);
     }
 
-    /* Action Plan Grid in Simulator */
     .action-plan-box {
       background: #f0fdfa;
       border: 1.5px solid #5eead4;
@@ -449,7 +441,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -492,7 +483,6 @@
       gap: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -513,7 +503,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <div class="topbar">
       <div class="brand">
         <div class="logo">₹</div>
@@ -540,7 +529,6 @@
       </div>
     </div>
 
-    <!-- Overdue Alert Banner -->
     <div id="overdueBanner" class="overdue-banner">
       <div class="overdue-title">
         <span id="overdueBannerTitle">⚠️ Overdue / Due Payments Alert</span>
@@ -549,7 +537,6 @@
       <div id="overdueChips" class="overdue-chips"></div>
     </div>
 
-    <!-- KPI Cards -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpiOrig">Total Original Principal</div>
@@ -573,14 +560,12 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="tabs">
       <button class="tab-btn active" id="tab-loans" onclick="switchTab('loans')" data-i18n="tabLoans">Loans &amp; Ledger</button>
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')" data-i18n="tabHistory">Payment History &amp; Receipts</button>
       <button class="tab-btn" id="tab-planner" onclick="switchTab('planner')" data-i18n="tabPlanner">Payoff Simulator</button>
     </div>
 
-    <!-- Tab 1: Loans -->
     <div id="view-loans">
       <div class="filter-bar">
         <input class="input" id="searchInput" placeholder="Search lender name, category, or notes..." oninput="renderLoans()" />
@@ -601,7 +586,6 @@
       <div class="loan-list" id="loanList"></div>
     </div>
 
-    <!-- Tab 2: Payment History -->
     <div id="view-history" class="hidden">
       <div class="card-box">
         <div class="table-wrap">
@@ -622,7 +606,6 @@
       </div>
     </div>
 
-    <!-- Tab 3: Payoff Simulator -->
     <div id="view-planner" class="hidden">
       <div class="card-box">
         <div class="form-row">
@@ -641,7 +624,6 @@
         <div id="simSummary" style="font-size:13.5px; color:var(--muted);"></div>
       </div>
 
-      <!-- Party-Wise Action Plan Card -->
       <div id="thisMonthPlanBox" class="action-plan-box"></div>
 
       <div class="card-box">
@@ -683,6 +665,7 @@
             <select class="select" id="loanCat">
               <option value="Private Market Loan">Private Market Loan</option>
               <option value="Business Hand Loan">Business Hand Loan</option>
+              <option value="Chit/Committee">Chit/Committee</option>
               <option value="Bank / NBFC Loan">Bank / NBFC Loan</option>
               <option value="Family / Friend">Family / Friend</option>
             </select>
@@ -801,7 +784,7 @@
       <div class="form-group">
         <label>Google Apps Script Web App URL</label>
         <input class="input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <small style="color:var(--muted); display:block; margin-top:4px;">Paste the same Web App URL on both Laptop &amp; Mobile to keep data synced automatically.</small>
+        <small style="color:var(--muted); display:block; margin-top:4px;">Paste your Web App URL and click either <b>Save &amp; Push</b> or <b>Pull / Load from Sheet</b> directly.</small>
       </div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px;">
         <input type="checkbox" id="autoSyncCheck" style="width:16px; height:16px;" />
@@ -825,7 +808,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // PWA Dynamic Manifest
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="110" fill="#ffffff">₹</text></svg>`;
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
@@ -862,6 +844,7 @@
 
     const STORAGE_KEY = 'debtclear_v2_data';
     const CLOUD_KEY = 'debtclear_v2_cloud';
+    const DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzp34-sAsCiguJEGwTYVQHlCCUZkbpw2MTfiDc-crQ_KqT6z9D0yirkpcfXnXvxwvIemg/exec';
 
     const DEFAULT_DATA = {
       loans: [
@@ -889,9 +872,13 @@
     function loadCloud() {
       try {
         const raw = localStorage.getItem(CLOUD_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const c = JSON.parse(raw);
+          if (!c.url) c.url = DEFAULT_WEBAPP_URL;
+          return c;
+        }
       } catch (e) {}
-      return { url: '', autoSync: true, lastSync: '' };
+      return { url: DEFAULT_WEBAPP_URL, autoSync: true, lastSync: '' };
     }
 
     function saveState(skipCloud = false) {
@@ -918,14 +905,14 @@
       if (Number(loan.rem) <= 0) return { status: 'closed', diffDays: 999 };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const dueDay = Math.min(28, Math.max(1, Number(loan.dueDay) || 5));
-      const thisMonthDue = new Date(today.getFullYear(), today.getMonth(), dueDay);
+      const dueDay = Math.min(31, Math.max(1, Number(loan.dueDay) || 5));
+      const maxDayInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+      const thisMonthDue = new Date(today.getFullYear(), today.getMonth(), Math.min(dueDay, maxDayInMonth));
 
-      // Check if payment already recorded this calendar month
       const ym = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
       const paidThisMonth = (state.payments || []).some(p => p.loanId === loan.id && (p.date || '').startsWith(ym));
       if (paidThisMonth) {
-        const nextDue = new Date(today.getFullYear(), today.getMonth() + 1, dueDay);
+        const nextDue = new Date(today.getFullYear(), today.getMonth() + 1, Math.min(dueDay, 28));
         const daysLeft = Math.round((nextDue - today) / 86400000);
         return { status: 'paid_month', diffDays: daysLeft };
       }
@@ -986,7 +973,6 @@
       document.getElementById('kpiPaidVal').textContent = formatINR(totalPaid);
       document.getElementById('kpiPrinReduced').textContent = `${formatINR(prinReduced)} principal reduced`;
 
-      // Overdue Banner
       const alerts = activeLoans
         .map(l => ({ loan: l, due: getDueStatus(l) }))
         .filter(x => x.due.status === 'overdue' || x.due.status === 'due_today');
@@ -1199,7 +1185,6 @@
       document.getElementById('simSummary').innerHTML =
         `Target Debt-Free Date: <b>${finalMonth} (${month} months)</b> &nbsp;|&nbsp; Total Future Interest: <b class="text-warning">${formatINR(totalInterestPaid)}</b>`;
 
-      // Render Month 1 Action Plan Cards
       const m1 = rows[0];
       if (m1) {
         document.getElementById('thisMonthPlanBox').innerHTML = `
@@ -1384,9 +1369,9 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Google Sheet Cloud Sync
+    // Google Sheet Cloud Sync (FIXED: reads input box directly!)
     function openCloudModal() {
-      document.getElementById('gasUrlInput').value = cloud.url || '';
+      document.getElementById('gasUrlInput').value = cloud.url || DEFAULT_WEBAPP_URL;
       document.getElementById('autoSyncCheck').checked = cloud.autoSync !== false;
       document.getElementById('cloudModal').classList.add('open');
     }
@@ -1396,54 +1381,90 @@
       dot.className = 'sync-dot ' + (status || '');
     }
 
+    function getActiveWebAppUrl() {
+      const inputEl = document.getElementById('gasUrlInput');
+      const typed = inputEl ? inputEl.value.trim() : '';
+      const activeUrl = typed || cloud.url || '';
+      if (activeUrl && activeUrl !== cloud.url) {
+        cloud.url = activeUrl;
+        cloud.autoSync = document.getElementById('autoSyncCheck') ? document.getElementById('autoSyncCheck').checked : true;
+        localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
+      }
+      return activeUrl;
+    }
+
     function saveCloudSettings(pushNow) {
-      cloud.url = document.getElementById('gasUrlInput').value.trim();
+      const activeUrl = getActiveWebAppUrl();
       cloud.autoSync = document.getElementById('autoSyncCheck').checked;
       localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
-      if (pushNow && cloud.url) pushToCloud(true);
+      if (pushNow && activeUrl) pushToCloud(true);
       else showToast('Cloud settings saved');
     }
 
     async function pushToCloud(notify = true) {
-      if (!cloud.url) return;
+      const activeUrl = getActiveWebAppUrl();
+      if (!activeUrl) {
+        if (notify) alert('Please paste your Google Apps Script Web App URL first.');
+        return;
+      }
       setSyncStatus('syncing');
       try {
-        await fetch(cloud.url, {
+        await fetch(activeUrl, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain' },
           body: JSON.stringify({ action: 'save', payload: state })
         });
         setSyncStatus('ok');
-        if (notify) showToast('Synced to Google Sheet!');
+        if (notify) showToast('Synced ' + state.loans.length + ' loans to Google Sheet!');
       } catch (err) {
         setSyncStatus('err');
         if (notify) alert('Sync failed: ' + err.message);
       }
     }
 
+    function normalizeLoansArray(rawLoans) {
+      return rawLoans.map((l, idx) => ({
+        id: l.id || ('L' + (idx + 1)),
+        name: l.name || l.lender || l.party || ('Loan ' + (idx + 1)),
+        category: l.category || l.type || 'Private Market Loan',
+        rateType: (l.rateType === 'yearly' || l.interestType === 'yearly') ? 'yearly' : 'monthly',
+        orig: Number(l.orig ?? l.originalPrincipal ?? l.original ?? l.principal ?? 0),
+        rem: Number(l.rem ?? l.remainingPrincipal ?? l.remaining ?? l.balance ?? 0),
+        rate: Number(l.rate ?? l.interestRate ?? l.monthlyRate ?? 0),
+        dueDay: Number(l.dueDay ?? l.dueDate ?? 5),
+        startDate: l.startDate || l.date || '',
+        phone: l.phone || l.mobile || '',
+        notes: l.notes || l.note || l.remark || '',
+        frozen: Boolean(l.frozen || l.isFrozen || l.status === 'frozen')
+      }));
+    }
+
     async function pullFromCloud(notify = true) {
-      if (!cloud.url) {
-        if (notify) alert('Please enter Web App URL first.');
+      const activeUrl = getActiveWebAppUrl();
+      if (!activeUrl) {
+        if (notify) alert('Please paste your Web App URL in the box above first.');
         return;
       }
       setSyncStatus('syncing');
       try {
-        const res = await fetch(cloud.url + '?action=load&t=' + Date.now());
+        const res = await fetch(activeUrl + '?action=load&t=' + Date.now());
         const data = await res.json();
-        if (data && data.payload && Array.isArray(data.payload.loans)) {
-          state = data.payload;
+        const root = data && data.payload ? data.payload : data;
+        if (root && Array.isArray(root.loans) && root.loans.length > 0) {
+          state.loans = normalizeLoansArray(root.loans);
+          state.payments = Array.isArray(root.payments) ? root.payments : [];
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           setSyncStatus('ok');
-          if (notify) showToast('Loaded latest data from Google Sheet!');
+          if (notify) showToast('Loaded ' + state.loans.length + ' loans from Google Sheet!');
         } else {
           setSyncStatus('ok');
-          if (notify) showToast('Sheet is empty or up to date.');
+          if (notify) showToast('Sheet is empty or has no loans yet.');
         }
       } catch (err) {
         setSyncStatus('err');
-        if (notify) alert('Could not load from sheet. Ensure Web App access is set to "Anyone".');
+        if (notify) alert('Could not load from sheet. Check internet or Web App access ("Anyone").');
       }
     }
 
@@ -1487,14 +1508,24 @@ function doPost(e) {
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && Array.isArray(parsed.loans)) {
-            state = parsed;
-            saveState();
-            showToast('Backup restored!');
+          const raw = JSON.parse(reader.result);
+          const root = raw.payload ? raw.payload : raw;
+          const rawLoans = Array.isArray(root) ? root : (root.loans || []);
+          if (rawLoans.length === 0) {
+            alert('No loans found in this JSON file.');
+            return;
           }
+          state.loans = normalizeLoansArray(rawLoans);
+          state.payments = Array.isArray(root.payments) ? root.payments : [];
+          if (root.cloudWebAppUrl) {
+            cloud.url = root.cloudWebAppUrl;
+            localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
+          }
+          saveState();
+          closeModal('cloudModal');
+          showToast(state.loans.length + ' loans restored & synced!');
         } catch (err) {
-          alert('Invalid backup file');
+          alert('Invalid backup file: ' + err.message);
         }
       };
       reader.readAsText(file);
