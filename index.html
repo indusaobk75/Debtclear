@@ -1,2385 +1,1104 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#059669">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="DebtClear">
-  <title>DebtClear — Private &amp; Market Loan Manager</title>
-  <link id="pwa-manifest-link" rel="manifest" href="blob:null/ea005132-3469-4e69-81a1-d9a00260206d">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DebtClear" />
+  <title>DebtClear — Private & Market Loan Manager</title>
+  <link id="pwa-manifest" rel="manifest" />
   <style>
-    /* ==========================================================================
-       100% SELF-CONTAINED ZERO-DEPENDENCY FINTECH PWA STYLESHEET
-       ========================================================================== */
     :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-muted: #e2e8f0;
-      --text-main: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --primary: #059669;
-      --primary-hover: #047857;
-      --primary-light: #ecfdf5;
-      --primary-border: #a7f3d0;
-      --dark: #0f172a;
-      --dark-hover: #1e293b;
-      --sky: #0284c7;
-      --sky-light: #f0f9ff;
-      --sky-border: #bae6fd;
-      --amber: #d97706;
-      --amber-light: #fffbeb;
-      --amber-border: #fde68a;
-      --rose: #e11d48;
-      --rose-light: #fff1f2;
-      --rose-border: #fecdd3;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 35px rgba(15, 23, 42, 0.22);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-full: 9999px;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --info: #0284c7;
+      --info-soft: #e0f2fe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 64px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 16px 14px 64px;
     }
 
-    /* Sticky Top App Bar */
-    .app-header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-inner {
+    /* Header */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
+      margin-bottom: 16px;
     }
-
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #059669, #047857);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
       font-weight: 800;
       font-size: 20px;
+      box-shadow: var(--shadow);
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
     }
-
-    .brand-title-row {
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-
-    .pwa-pill {
+    .badge-pwa {
       font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
-      border-radius: var(--radius-full);
-      background: var(--primary-light);
-      color: var(--primary-hover);
-      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-
-    /* Language Toggle */
-    .lang-switcher {
+    .lang-group {
       display: inline-flex;
-      background: var(--bg-page);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 3px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
     }
-
     .lang-btn {
       border: none;
       background: transparent;
       padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      border-radius: 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
     .lang-btn.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Buttons */
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      background: var(--primary);
+      color: #fff;
     }
 
     .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-      text-decoration: none;
-      white-space: nowrap;
-      min-height: 38px;
+      transition: all 0.15s ease;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
+    .btn:hover { background: var(--surface-alt); }
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
+      border-color: var(--primary);
     }
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-info {
+      background: var(--info);
+      color: #fff;
+      border-color: var(--info);
     }
-
-    .btn-dark {
-      background: var(--dark);
-      color: #ffffff;
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
     }
-    .btn-dark:hover {
-      background: var(--dark-hover);
-    }
-
-    .btn-outline {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-    }
-
-    .btn-sky {
-      background: var(--sky);
-      color: #ffffff;
-    }
-    .btn-sky:hover {
-      background: #0369a1;
-    }
-
-    .btn-amber-soft {
-      background: var(--amber-light);
-      color: #92400e;
-      border-color: var(--amber-border);
-    }
-
-    .btn-rose-soft {
-      background: var(--rose-light);
-      color: #be123c;
-      border-color: var(--rose-border);
-    }
-
-    .btn-emerald-soft {
-      background: var(--primary-light);
-      color: #065f46;
-      border-color: var(--primary-border);
-    }
-
     .btn-sm {
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 12px;
-      border-radius: var(--radius-sm);
-      min-height: 32px;
+      border-radius: 8px;
     }
 
-    .status-dot {
+    .sync-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #94a3b8;
       display: inline-block;
     }
-    .status-dot.green { background: #10b981; }
-    .status-dot.amber { background: #f59e0b; }
+    .sync-dot.ok { background: #10b981; }
+    .sync-dot.syncing { background: #f59e0b; }
+    .sync-dot.err { background: #ef4444; }
 
-    /* Banners */
-    .notice-banner {
-      margin-top: 14px;
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
+    /* Overdue Banner */
+    .overdue-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .overdue-banner.show { display: block; }
+    .overdue-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #991b1b;
+      margin-bottom: 6px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .overdue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .overdue-chip {
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .notice-banner.amber {
-      background: var(--amber-light);
-      border: 1px solid var(--amber-border);
-      color: #78350f;
-    }
-
-    .notice-banner.sky {
-      background: var(--sky-light);
-      border: 1px solid var(--sky-border);
-      color: #0c4a6e;
-    }
-
-    .notice-banner.rose {
-      background: var(--rose-light);
-      border: 1px solid var(--rose-border);
-      color: #9f1239;
-    }
-
-    /* KPI Grid */
+    /* KPI Summary */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-top: 16px;
+      margin-bottom: 18px;
     }
-
-    @media (max-width: 900px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    @media (max-width: 480px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
     }
-
     .kpi-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      color: var(--muted);
     }
-
-    .kpi-value {
+    .kpi-val {
       font-size: 24px;
       font-weight: 800;
-      color: var(--text-main);
-      margin-top: 6px;
+      margin: 6px 0 3px;
       letter-spacing: -0.02em;
     }
-
-    .kpi-value.danger { color: var(--rose); }
-    .kpi-value.warning { color: var(--amber); }
-    .kpi-value.success { color: var(--primary); }
-
     .kpi-sub {
       font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 4px;
+      color: var(--muted);
     }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-primary { color: var(--primary); }
 
-    /* Navigation Tabs */
-    .tabs-bar {
+    /* Tabs */
+    .tabs {
       display: flex;
-      gap: 8px;
-      margin-top: 20px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 10px;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
       overflow-x: auto;
+      padding-bottom: 8px;
     }
-
     .tab-btn {
-      padding: 9px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: var(--text-secondary);
-      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
-
-    .tab-btn:hover {
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
-
     .tab-btn.active {
-      background: var(--dark);
-      color: #ffffff;
-      box-shadow: var(--shadow-sm);
+      background: var(--text);
+      color: #fff;
     }
 
-    .tab-panel {
-      display: none;
-      margin-top: 16px;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Form Controls */
-    .toolbar {
+    /* Filter Bar */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-
-    .input-control, .select-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      color: var(--text-main);
-      background: var(--bg-card);
-      font-family: inherit;
-    }
-
-    .input-control:focus, .select-control:focus {
+    .input, .select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
     }
+    .input:focus, .select:focus { border-color: var(--primary); }
+    .filter-bar .input { flex: 1; min-width: 200px; }
 
-    /* Loans Grid */
-    .loans-grid {
+    /* Loan Cards */
+    .loan-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-
-    @media (max-width: 780px) {
-      .loans-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .loan-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
     }
-
+    .loan-card.overdue-card {
+      border-color: #fca5a5;
+      background: linear-gradient(to right, #fff5f5, #ffffff 35%);
+    }
     .loan-card.frozen {
-      border-left: 4px solid var(--sky);
-      background: #fafdff;
+      border-color: #bae6fd;
+      background: linear-gradient(to right, #f0f9ff, #ffffff 30%);
     }
-
-    .loan-card.paid-off {
+    .loan-card.closed {
       opacity: 0.72;
-      border-left: 4px solid var(--primary);
+      background: var(--surface-alt);
     }
-
-    .lender-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .badge-row {
+    .loan-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-
-    .badge {
-      font-size: 11px;
+    .loan-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: var(--radius-full);
-      background: var(--bg-page);
-      color: var(--text-secondary);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
-
-    .badge.rate-high {
-      background: var(--rose-light);
-      color: #be123c;
-      border: 1px solid var(--rose-border);
-    }
-
-    .badge.rate-med {
-      background: var(--amber-light);
-      color: #92400e;
-      border: 1px solid var(--amber-border);
-    }
-
-    .badge.frozen {
-      background: var(--sky-light);
-      color: #0369a1;
-      border: 1px solid var(--sky-border);
-    }
-
-    .badge.closed {
-      background: var(--primary-light);
-      color: #065f46;
-      border: 1px solid var(--primary-border);
-    }
+    .pill-rate { background: var(--warning-soft); border-color: #fde68a; color: #92400e; }
+    .pill-frozen { background: var(--info-soft); border-color: #bae6fd; color: #075985; }
+    .pill-closed { background: var(--primary-soft); border-color: #99f6e4; color: #115e59; }
+    .pill-overdue { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .pill-duesoon { background: var(--warning-soft); border-color: #f59e0b; color: #92400e; }
 
     .loan-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
-
-    .metric-item span {
+    .metric-item small {
       display: block;
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--muted);
+      font-weight: 600;
     }
-
     .metric-item strong {
-      display: block;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--text-main);
-      margin-top: 2px;
     }
 
-    .progress-labels {
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+    .progress-head {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--muted);
       margin-bottom: 4px;
     }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-muted);
-      border-radius: var(--radius-full);
+    .progress-bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       background: var(--primary);
-      border-radius: var(--radius-full);
-      transition: width 0.3s ease;
-    }
-
-    .loan-note {
-      font-size: 12px;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
     }
 
     .loan-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-color);
+      gap: 7px;
     }
 
     /* Tables */
-    .table-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-    }
-
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
       font-size: 13px;
     }
-
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
     th {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-alt);
     }
 
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--text-main);
-      vertical-align: middle;
+    /* Action Plan Grid in Simulator */
+    .action-plan-box {
+      background: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 16px;
     }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Planner Box */
-    .planner-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-
-    .planner-controls {
+    .action-cards {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .action-card {
+      background: #fff;
+      border: 1px solid #99f6e4;
+      border-radius: 11px;
+      padding: 12px;
+      box-shadow: var(--shadow);
     }
 
-    @media (max-width: 640px) {
-      .planner-controls {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .planner-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .planner-summary-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .planner-stat {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    /* Modals */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      overflow-y: auto;
+      z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      max-width: 600px;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
       width: 100%;
-      max-height: 92vh;
+      max-width: 500px;
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border-color);
+      padding: 18px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
     }
-
-    .modal-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .close-btn {
-      background: var(--bg-page);
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
-    .split-preview-box {
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 13px;
-    }
-
-    .split-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 3px 0;
-    }
-
-    .section-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
       margin-bottom: 14px;
     }
-
-    .section-card.sky {
-      background: var(--sky-light);
-      border-color: var(--sky-border);
+    .modal-head h3 { margin: 0; font-size: 17px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
-
-    .code-pre {
-      background: #0f172a;
-      color: #6ee7b7;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      overflow-x: auto;
-      max-height: 190px;
-      margin-top: 8px;
-      white-space: pre;
+    .form-group .input, .form-group .select, .form-group textarea { width: 100%; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 16px;
-      right: 16px;
-      max-width: 440px;
-      margin: 0 auto;
+      bottom: 18px;
+      right: 18px;
       background: #0f172a;
-      color: #ffffff;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      z-index: 100;
+      z-index: 200;
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
     }
-    .toast.show {
-      display: flex;
-    }
-    .toast.error {
-      background: #be123c;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-muted);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <!-- STICKY TOP APP HEADER -->
-  <header class="app-header">
-    <div class="container header-inner">
-      <div class="brand-group">
-        <div class="brand-logo">₹</div>
+  <div class="container">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">₹</div>
         <div>
-          <div class="brand-title-row">
-            <span class="brand-title">DebtClear</span>
-            <span class="pwa-pill" data-i18n="pwaBadge">PWA App</span>
-          </div>
-          <div class="brand-subtitle" data-i18n="appSubtitle">Private &amp; Market Loan Manager</div>
+          <h1>DebtClear <span class="badge-pwa">PWA App</span></h1>
+          <p id="subTitle">Private &amp; Market Loan Manager</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <!-- Multi-Language Instant Switcher -->
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" id="lang-en" onclick="setLanguage('en')">English</button>
-          <button type="button" class="lang-btn" id="lang-hi" onclick="setLanguage('hi')">हिंदी</button>
-          <button type="button" class="lang-btn" id="lang-hinglish" onclick="setLanguage('hinglish')">Hinglish</button>
+      <div class="controls">
+        <div class="lang-group">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+          <button class="lang-btn" data-lang="hg" onclick="setLang('hg')">Hinglish</button>
         </div>
-
-        <!-- Install PWA Button (Shown automatically when Chrome supports direct install) -->
-        <button type="button" id="btn-install-pwa" class="btn btn-sky hidden" onclick="triggerPwaInstall()">
-          <span>📲</span>
-          <span data-i18n="installAppBtn">Install App</span>
+        <button id="installAppBtn" class="btn btn-info hidden" onclick="triggerInstall()">📲 Install App</button>
+        <button class="btn" onclick="openCloudModal()">
+          <span id="syncDot" class="sync-dot"></span>
+          <span data-i18n="cloudBtn">Cloud &amp; Backup</span>
         </button>
-
-        <!-- Download index.html Button (Shown in preview/local mode; auto-hidden on live https:// GitHub Pages & installed PWA) -->
-        <button type="button" id="btn-download-html" class="btn btn-dark" onclick="downloadIndexHtml()">
-          <span>⬇</span>
-          <span data-i18n="downloadHtmlBtn">Download index.html</span>
-        </button>
-
-        <button type="button" class="btn btn-outline" onclick="openBackupModal()">
-          <span id="sync-status-dot" class="status-dot"></span>
-          <span data-i18n="cloudBackupBtn">Cloud &amp; Backup</span>
-        </button>
-
-        <button type="button" class="btn btn-primary" onclick="openLoanModal()">
-          <span>+</span>
-          <span data-i18n="addLoanBtn">Add Loan</span>
+        <button class="btn btn-primary" onclick="openLoanModal()">
+          + <span data-i18n="addLoan">Add Loan</span>
         </button>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- CLOUD SYNC STATUS BAR (Visible when syncing on startup) -->
-    <div id="cloud-pull-banner" class="notice-banner sky hidden">
-      <span id="cloud-pull-text">🔄 Syncing latest data from Google Sheet...</span>
+    <!-- Overdue Alert Banner -->
+    <div id="overdueBanner" class="overdue-banner">
+      <div class="overdue-title">
+        <span id="overdueBannerTitle">⚠️ Overdue / Due Payments Alert</span>
+        <span id="overdueBannerTotal" style="font-size:12.5px;"></span>
+      </div>
+      <div id="overdueChips" class="overdue-chips"></div>
     </div>
 
-    <!-- SAMPLE DATA BANNER -->
-    <div id="sample-banner" class="notice-banner amber">
-      <div>
-        <strong data-i18n="sampleBannerTitle">Sample Market Loans Loaded:</strong>
-        <span data-i18n="sampleBannerText">Explore interest vs. principal tracking or clear sample data to start entering your own loans.</span>
-      </div>
-      <button type="button" class="btn btn-amber-soft btn-sm" onclick="clearSampleData()" data-i18n="clearSampleBtn">Clear Sample Data</button>
-    </div>
-
-    <!-- SUMMARY KPI CARDS -->
-    <section class="kpi-grid">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label" data-i18n="kpiOrigTitle">Total Original Principal</div>
-        <div class="kpi-value" id="kpi-orig-principal">₹6,30,000</div>
-        <div class="kpi-sub" id="kpi-loan-count">3 active / 3 total loans</div>
+        <div class="kpi-label" data-i18n="kpiOrig">Total Original Principal</div>
+        <div class="kpi-val" id="kpiOrigVal">₹0</div>
+        <div class="kpi-sub" id="kpiLoanCount">0 active / 0 total loans</div>
       </div>
-
       <div class="kpi-card">
-        <div class="kpi-label" data-i18n="kpiRemTitle">Remaining Principal (Active Debt)</div>
-        <div class="kpi-value danger" id="kpi-rem-principal">₹4,60,000</div>
-        <div class="kpi-sub" id="kpi-paid-off-pct">27% principal paid off</div>
+        <div class="kpi-label" data-i18n="kpiRem">Remaining Principal (Active Debt)</div>
+        <div class="kpi-val text-danger" id="kpiRemVal">₹0</div>
+        <div class="kpi-sub" id="kpiPaidPct">0% principal paid off</div>
       </div>
-
       <div class="kpi-card">
-        <div class="kpi-label" data-i18n="kpiIntTitle">Monthly Interest Burden</div>
-        <div class="kpi-value warning" id="kpi-monthly-interest">₹11,150</div>
+        <div class="kpi-label" data-i18n="kpiInt">Monthly Interest Burden</div>
+        <div class="kpi-val text-warning" id="kpiIntVal">₹0</div>
         <div class="kpi-sub" data-i18n="kpiIntSub">Excludes frozen &amp; closed loans</div>
       </div>
-
       <div class="kpi-card">
-        <div class="kpi-label" data-i18n="kpiTotalPaidTitle">Total Paid Till Date</div>
-        <div class="kpi-value success" id="kpi-total-paid">₹88,750</div>
-        <div class="kpi-sub" id="kpi-total-prin-cut">₹80,000 principal reduced</div>
+        <div class="kpi-label" data-i18n="kpiPaid">Total Paid Till Date</div>
+        <div class="kpi-val text-primary" id="kpiPaidVal">₹0</div>
+        <div class="kpi-sub" id="kpiPrinReduced">₹0 principal reduced</div>
       </div>
-    </section>
+    </div>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="tabs-bar">
-      <button type="button" class="tab-btn active" id="tab-btn-loans" onclick="switchTab('loans')" data-i18n="tabLoans">Loans &amp; Ledger</button>
-      <button type="button" class="tab-btn" id="tab-btn-history" onclick="switchTab('history')" data-i18n="tabHistory">Payment History &amp; Receipts</button>
-      <button type="button" class="tab-btn" id="tab-btn-planner" onclick="switchTab('planner')" data-i18n="tabPlanner">Payoff Simulator</button>
-    </nav>
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-loans" onclick="switchTab('loans')" data-i18n="tabLoans">Loans &amp; Ledger</button>
+      <button class="tab-btn" id="tab-history" onclick="switchTab('history')" data-i18n="tabHistory">Payment History &amp; Receipts</button>
+      <button class="tab-btn" id="tab-planner" onclick="switchTab('planner')" data-i18n="tabPlanner">Payoff Simulator</button>
+    </div>
 
-    <!-- TAB 1: LOANS & LEDGER -->
-    <section id="tab-loans" class="tab-panel active">
-      <div class="toolbar">
-        <div style="flex: 1; min-width: 220px;">
-          <input type="text" id="search-loans" class="input-control" oninput="renderLoans()" placeholder="Search lender name, category, or notes...">
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <select id="filter-status" class="select-control" style="width: auto;" onchange="renderLoans()">
-            <option value="all" data-i18n="filterAll">All Loans</option>
-            <option value="active" data-i18n="filterActive">Active (Interest Running)</option>
-            <option value="frozen" data-i18n="filterFrozen">Frozen (0% Interest)</option>
-            <option value="closed" data-i18n="filterClosed">Closed (Paid Off)</option>
-          </select>
-          <select id="sort-loans" class="select-control" style="width: auto;" onchange="renderLoans()">
-            <option value="rateDesc" data-i18n="sortRateDesc">Highest Interest First</option>
-            <option value="remAsc" data-i18n="sortRemAsc">Smallest Balance First</option>
-            <option value="remDesc" data-i18n="sortRemDesc">Largest Balance First</option>
-          </select>
-        </div>
+    <!-- Tab 1: Loans -->
+    <div id="view-loans">
+      <div class="filter-bar">
+        <input class="input" id="searchInput" placeholder="Search lender name, category, or notes..." oninput="renderLoans()" />
+        <select class="select" id="statusFilter" onchange="renderLoans()">
+          <option value="all">All Loans</option>
+          <option value="overdue">Overdue / Due Soon</option>
+          <option value="active">Active Only</option>
+          <option value="frozen">Interest Frozen</option>
+          <option value="closed">Closed / Paid Off</option>
+        </select>
+        <select class="select" id="sortSelect" onchange="renderLoans()">
+          <option value="overdue">Overdue &amp; Highest Interest First</option>
+          <option value="rate">Highest Interest First</option>
+          <option value="balance_asc">Lowest Balance First (Snowball)</option>
+          <option value="balance_desc">Highest Balance First</option>
+        </select>
       </div>
+      <div class="loan-list" id="loanList"></div>
+    </div>
 
-      <div id="loans-container" class="loans-grid">
-          <div class="loan-card">
-            <div>
-              <div>
-                <div class="lender-name">Ramesh Ji Financer</div>
-                <div class="badge-row">
-                  <span class="badge">Private Market Loan</span>
-                  <span class="badge rate-high">3.5% / mo</span>
-                  <span class="badge">Due: 5th</span>
-                </div>
-              </div>
-
-              <div class="loan-metrics" style="margin-top: 12px;">
-                <div class="metric-item">
-                  <span>Original</span>
-                  <strong>₹3,00,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Remaining</span>
-                  <strong style="color: var(--rose);">₹2,50,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Monthly Interest</span>
-                  <strong style="color: var(--amber);">₹8,750</strong>
-                </div>
-              </div>
-
-              <div style="margin-top: 10px;">
-                <div class="progress-labels">
-                  <span>Principal Paid Off: 17%</span>
-                  <span>Paid: ₹50,000</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 17%;"></div>
-                </div>
-              </div>
-
-              <div class="loan-note" style="margin-top: 10px;">📝 High interest market loan — target principal first</div>
-            </div>
-
-            <div class="loan-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openPaymentModal('loan_1')">₹ Record Payment</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="toggleFreezeLoan('loan_1')">❄️ Freeze Interest</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openLoanModal('loan_1')">Edit</button>
-              <button type="button" class="btn btn-rose-soft btn-sm" onclick="deleteLoan('loan_1')">Delete</button>
-            </div>
-          </div>
-        
-          <div class="loan-card">
-            <div>
-              <div>
-                <div class="lender-name">Agarwal Traders (Hand Loan)</div>
-                <div class="badge-row">
-                  <span class="badge">Business Hand Loan</span>
-                  <span class="badge rate-med">2% / mo</span>
-                  <span class="badge">Due: 10th</span>
-                </div>
-              </div>
-
-              <div class="loan-metrics" style="margin-top: 12px;">
-                <div class="metric-item">
-                  <span>Original</span>
-                  <strong>₹1,50,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Remaining</span>
-                  <strong style="color: var(--rose);">₹1,20,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Monthly Interest</span>
-                  <strong style="color: var(--amber);">₹2,400</strong>
-                </div>
-              </div>
-
-              <div style="margin-top: 10px;">
-                <div class="progress-labels">
-                  <span>Principal Paid Off: 20%</span>
-                  <span>Paid: ₹30,000</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 20%;"></div>
-                </div>
-              </div>
-
-              <div class="loan-note" style="margin-top: 10px;">📝 Monthly interest paid via UPI</div>
-            </div>
-
-            <div class="loan-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openPaymentModal('loan_2')">₹ Record Payment</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="toggleFreezeLoan('loan_2')">❄️ Freeze Interest</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openLoanModal('loan_2')">Edit</button>
-              <button type="button" class="btn btn-rose-soft btn-sm" onclick="deleteLoan('loan_2')">Delete</button>
-            </div>
-          </div>
-        
-          <div class="loan-card frozen">
-            <div>
-              <div>
-                <div class="lender-name">Suresh Bhai (Interest Frozen)</div>
-                <div class="badge-row">
-                  <span class="badge">Chit/Committee</span>
-                  <span class="badge frozen">0% (FROZEN)</span>
-                  <span class="badge">Due: 15th</span>
-                </div>
-              </div>
-
-              <div class="loan-metrics" style="margin-top: 12px;">
-                <div class="metric-item">
-                  <span>Original</span>
-                  <strong>₹1,80,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Remaining</span>
-                  <strong style="color: var(--rose);">₹90,000</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Monthly Interest</span>
-                  <strong style="color: var(--sky);">₹0</strong>
-                </div>
-              </div>
-
-              <div style="margin-top: 10px;">
-                <div class="progress-labels">
-                  <span>Principal Paid Off: 50%</span>
-                  <span>Paid: ₹90,000</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 50%;"></div>
-                </div>
-              </div>
-
-              <div class="loan-note" style="margin-top: 10px;">📝 Agreed to freeze further interest if cleared in 3 installments</div>
-            </div>
-
-            <div class="loan-actions">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openPaymentModal('loan_3')">₹ Record Payment</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="toggleFreezeLoan('loan_3')">🔥 Unfreeze Interest</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openLoanModal('loan_3')">Edit</button>
-              <button type="button" class="btn btn-rose-soft btn-sm" onclick="deleteLoan('loan_3')">Delete</button>
-            </div>
-          </div>
-        </div>
-    </section>
-
-    <!-- TAB 2: PAYMENT HISTORY & WHATSAPP RECEIPTS -->
-    <section id="tab-history" class="tab-panel">
-      <div class="toolbar">
-        <div>
-          <h3 style="font-size: 16px; font-weight: 800;" data-i18n="historyHeading">Payment History &amp; Principal Reduction Log</h3>
-          <p style="font-size: 12px; color: var(--text-muted);" data-i18n="historySub">Send instant WhatsApp receipts or copy proof of payment formatted in your selected language.</p>
-        </div>
-        <button type="button" class="btn btn-emerald-soft btn-sm" onclick="exportCSV()" data-i18n="btnExportCsv">Export Excel / CSV</button>
-      </div>
-
-      <div class="table-card">
-        <div class="table-responsive">
+    <!-- Tab 2: Payment History -->
+    <div id="view-history" class="hidden">
+      <div class="card-box">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="thDate">Date</th>
-                <th data-i18n="thLender">Lender</th>
-                <th data-i18n="thMode">Mode</th>
-                <th data-i18n="thTotalPaid">Total Paid</th>
-                <th data-i18n="thIntSettled">Interest Settled</th>
-                <th data-i18n="thPrinReduced">Principal Reduced</th>
-                <th data-i18n="thBalAfter">Remaining Balance</th>
-                <th data-i18n="thReceipt">WhatsApp / Copy</th>
+                <th>Date</th>
+                <th>Lender</th>
+                <th>Total Paid</th>
+                <th>Interest / Principal</th>
+                <th>Mode / Note</th>
+                <th>Receipt</th>
               </tr>
             </thead>
-            <tbody id="history-tbody">
-          <tr>
-            <td style="white-space: nowrap;">2026-12-05</td>
-            <td><strong>Ramesh Ji Financer</strong><div style="font-size: 11px; color: var(--text-muted);">Monthly interest + ₹50,000 principal cut</div></td>
-            <td><span class="badge">UPI</span></td>
-            <td><strong>₹58,750</strong></td>
-            <td style="color: var(--amber); font-weight: 700;">₹8,750</td>
-            <td style="color: var(--primary); font-weight: 800;">-₹50,000</td>
-            <td><strong>₹2,50,000</strong></td>
-            <td style="white-space: nowrap;">
-              <a href="https://wa.me/?text=%E2%9C%85%20*Payment%20Receipt%20(DebtClear)*%0ALender%3A%20*Ramesh%20Ji%20Financer*%0ADate%3A%202026-12-05%20(UPI)%0ATotal%20Paid%3A%20*%E2%82%B958%2C750*%0A%E2%80%A2%20Interest%20Settled%3A%20%E2%82%B98%2C750%0A%E2%80%A2%20Principal%20Reduced%3A%20%E2%82%B950%2C000%0ARemaining%20Principal%3A%20*%E2%82%B92%2C50%2C000*%0ANote%3A%20Monthly%20interest%20%2B%20%E2%82%B950%2C000%20principal%20cut" target="_blank" rel="noopener" class="btn btn-emerald-soft btn-sm">WhatsApp</a>
-              <button type="button" class="btn btn-outline btn-sm" onclick="copyPaymentReceipt('pay_101')">Copy</button>
-            </td>
-          </tr>
-        
-          <tr>
-            <td style="white-space: nowrap;">2026-12-01</td>
-            <td><strong>Suresh Bhai (Interest Frozen)</strong><div style="font-size: 11px; color: var(--text-muted);">Installment 1 of frozen principal</div></td>
-            <td><span class="badge">Cash</span></td>
-            <td><strong>₹30,000</strong></td>
-            <td style="color: var(--amber); font-weight: 700;">₹0</td>
-            <td style="color: var(--primary); font-weight: 800;">-₹30,000</td>
-            <td><strong>₹90,000</strong></td>
-            <td style="white-space: nowrap;">
-              <a href="https://wa.me/?text=%E2%9C%85%20*Payment%20Receipt%20(DebtClear)*%0ALender%3A%20*Suresh%20Bhai%20(Interest%20Frozen)*%0ADate%3A%202026-12-01%20(Cash)%0ATotal%20Paid%3A%20*%E2%82%B930%2C000*%0A%E2%80%A2%20Interest%20Settled%3A%20%E2%82%B90%0A%E2%80%A2%20Principal%20Reduced%3A%20%E2%82%B930%2C000%0ARemaining%20Principal%3A%20*%E2%82%B990%2C000*%0ANote%3A%20Installment%201%20of%20frozen%20principal" target="_blank" rel="noopener" class="btn btn-emerald-soft btn-sm">WhatsApp</a>
-              <button type="button" class="btn btn-outline btn-sm" onclick="copyPaymentReceipt('pay_102')">Copy</button>
-            </td>
-          </tr>
-        </tbody>
+            <tbody id="historyBody"></tbody>
           </table>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 3: PAYOFF SIMULATOR (AVALANCHE VS SNOWBALL) -->
-    <section id="tab-planner" class="tab-panel">
-      <div class="planner-box">
-        <h3 style="font-size: 17px; font-weight: 800;" data-i18n="plannerHeading">Break the Endless Interest Loop (Payoff Simulator)</h3>
-        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;" data-i18n="plannerDesc">Enter how much extra principal you can pay off every month (after covering monthly interest) to see your exact debt-free timeline.</p>
-
-        <div class="planner-controls">
-          <div>
-            <label class="form-label" data-i18n="lblMonthlyBudget">Monthly Principal Reduction Budget (₹):</label>
-            <input type="number" id="planner-budget" class="input-control" value="25000" min="1000" step="1000" oninput="renderPlanner()">
+    <!-- Tab 3: Payoff Simulator -->
+    <div id="view-planner" class="hidden">
+      <div class="card-box">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Monthly Principal Repayment Budget (₹)</label>
+            <input type="number" class="input" id="simBudget" value="100000" step="5000" oninput="renderPlanner()" />
           </div>
-          <div>
-            <label class="form-label" data-i18n="lblStrategy">Payoff Strategy:</label>
-            <select id="planner-strategy" class="select-control" onchange="renderPlanner()">
-              <option value="avalanche" data-i18n="stratAvalanche">Avalanche (Highest Interest Rate First — Saves Max Interest)</option>
-              <option value="snowball" data-i18n="stratSnowball">Snowball (Smallest Remaining Balance First — Quick Wins)</option>
+          <div class="form-group">
+            <label>Payoff Strategy</label>
+            <select class="select" id="simStrategy" onchange="renderPlanner()">
+              <option value="avalanche">Avalanche (Highest Interest % First — Saves Most Money)</option>
+              <option value="snowball">Snowball (Smallest Balance First — Quickest Wins)</option>
             </select>
           </div>
         </div>
-
-        <div class="planner-summary-grid">
-          <div class="planner-stat">
-            <div class="kpi-label" data-i18n="planMonthsLabel">Time to 100% Debt-Free</div>
-            <div class="kpi-value success" id="plan-months-val">19 Months</div>
-            <div class="kpi-sub" id="plan-end-date">Target: Jul 2028</div>
-          </div>
-          <div class="planner-stat">
-            <div class="kpi-label" data-i18n="planTotalIntLabel">Estimated Future Interest</div>
-            <div class="kpi-value warning" id="plan-total-int">₹79,125</div>
-            <div class="kpi-sub" data-i18n="planIntNote">Stops completely once closed</div>
-          </div>
-          <div class="planner-stat">
-            <div class="kpi-label" data-i18n="planTotalOutflowLabel">Month-1 Total Outflow</div>
-            <div class="kpi-value" id="plan-month1-outflow">₹36,150</div>
-            <div class="kpi-sub" id="plan-month1-sub">₹11,150 int + ₹25,000 prin</div>
-          </div>
-        </div>
+        <div id="simSummary" style="font-size:13.5px; color:var(--muted);"></div>
       </div>
 
-      <div class="table-card">
-        <div class="table-responsive">
+      <!-- Party-Wise Action Plan Card -->
+      <div id="thisMonthPlanBox" class="action-plan-box"></div>
+
+      <div class="card-box">
+        <h4 style="margin:0 0 10px; font-size:15px;">Month-by-Month Party-Wise Schedule</h4>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="thMonth">Month</th>
-                <th data-i18n="thInterestPaid">Monthly Interest</th>
-                <th data-i18n="thPrinCut">Principal Reduced</th>
-                <th data-i18n="thRemTotal">Remaining Debt</th>
-                <th data-i18n="thClosedLoans">Loans Closed</th>
+                <th>Month</th>
+                <th>Monthly Interest</th>
+                <th>Party-Wise Principal Breakup</th>
+                <th>Remaining Debt</th>
+                <th>Loans Closed</th>
               </tr>
             </thead>
-            <tbody id="planner-tbody">
-        <tr>
-          <td><strong>Month 1</strong></td>
-          <td style="color: var(--amber);">₹11,150</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹4,35,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 2</strong></td>
-          <td style="color: var(--amber);">₹10,275</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹4,10,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 3</strong></td>
-          <td style="color: var(--amber);">₹9,400</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹3,85,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 4</strong></td>
-          <td style="color: var(--amber);">₹8,525</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹3,60,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 5</strong></td>
-          <td style="color: var(--amber);">₹7,650</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹3,35,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 6</strong></td>
-          <td style="color: var(--amber);">₹6,775</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹3,10,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 7</strong></td>
-          <td style="color: var(--amber);">₹5,900</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹2,85,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 8</strong></td>
-          <td style="color: var(--amber);">₹5,025</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹2,60,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 9</strong></td>
-          <td style="color: var(--amber);">₹4,150</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹2,35,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 10</strong></td>
-          <td style="color: var(--amber);">₹3,275</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹2,10,000</strong></td>
-          <td><span class="badge closed">✅ Ramesh Ji Financer</span></td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 11</strong></td>
-          <td style="color: var(--amber);">₹2,400</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹1,85,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 12</strong></td>
-          <td style="color: var(--amber);">₹1,900</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹1,60,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 13</strong></td>
-          <td style="color: var(--amber);">₹1,400</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹1,35,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 14</strong></td>
-          <td style="color: var(--amber);">₹900</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹1,10,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 15</strong></td>
-          <td style="color: var(--amber);">₹400</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹85,000</strong></td>
-          <td><span class="badge closed">✅ Agarwal Traders (Hand Loan)</span></td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 16</strong></td>
-          <td style="color: var(--amber);">₹0</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹60,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 17</strong></td>
-          <td style="color: var(--amber);">₹0</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹35,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 18</strong></td>
-          <td style="color: var(--amber);">₹0</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹25,000</td>
-          <td><strong>₹10,000</strong></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td><strong>Month 19</strong></td>
-          <td style="color: var(--amber);">₹0</td>
-          <td style="color: var(--primary); font-weight: 700;">-₹10,000</td>
-          <td><strong>₹0</strong></td>
-          <td><span class="badge closed">✅ Suresh Bhai (Interest Frozen)</span></td>
-        </tr>
-      </tbody>
+            <tbody id="simBody"></tbody>
           </table>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <!-- =========================================================================
-       MODAL 1: ADD / EDIT LOAN
-       ========================================================================= -->
-  <div id="loan-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title" id="loan-modal-title" data-i18n="addLoanModalTitle">Add Market / Private Loan</h3>
-        <button type="button" class="close-btn" onclick="closeModal('loan-modal')">×</button>
+  <!-- Add/Edit Loan Modal -->
+  <div class="modal-backdrop" id="loanModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="loanModalTitle">Add Loan</h3>
+        <button class="btn btn-sm" onclick="closeModal('loanModal')">✕</button>
       </div>
-
-      <form id="loan-form" onsubmit="saveLoanForm(event)">
-        <input type="hidden" id="edit-loan-id">
-
-        <div class="form-grid">
+      <form onsubmit="saveLoan(event)">
+        <input type="hidden" id="editLoanId" />
+        <div class="form-group">
+          <label>Lender / Party Name *</label>
+          <input class="input" id="loanName" required placeholder="e.g. Sharma Ji Financier" />
+        </div>
+        <div class="form-row">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblLenderName">Lender / Party Name *</label>
-            <input type="text" id="loan-lender" class="input-control" required="" placeholder="e.g., Sharma Ji Financer">
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="lblCategory">Category</label>
-            <select id="loan-category" class="select-control">
+            <label>Category</label>
+            <select class="select" id="loanCat">
               <option value="Private Market Loan">Private Market Loan</option>
               <option value="Business Hand Loan">Business Hand Loan</option>
-              <option value="Daily/Weekly Collection">Daily/Weekly Collection</option>
-              <option value="Chit/Committee">Chit / Committee</option>
-              <option value="Other">Other</option>
+              <option value="Bank / NBFC Loan">Bank / NBFC Loan</option>
+              <option value="Family / Friend">Family / Friend</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interest Type</label>
+            <select class="select" id="loanRateType">
+              <option value="monthly">% Per Month (Market Standard)</option>
+              <option value="yearly">% Per Annum (Yearly)</option>
             </select>
           </div>
         </div>
-
-        <div class="form-grid">
+        <div class="form-row">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblOrigPrin">Original Principal (₹) *</label>
-            <input type="number" id="loan-orig" class="input-control" required="" min="1" step="any" placeholder="200000" oninput="syncRemainingOnNew()">
+            <label>Original Principal (₹) *</label>
+            <input type="number" class="input" id="loanOrig" required min="1" />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="lblRemPrin">Remaining Principal (₹) *</label>
-            <input type="number" id="loan-rem" class="input-control" required="" min="0" step="any" placeholder="200000">
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label" data-i18n="lblRateValue">Monthly Interest Rate (%) *</label>
-            <input type="number" id="loan-rate" class="input-control" required="" min="0" max="50" step="any" placeholder="3.0">
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="lblDueDay">Monthly Due Day (1–31)</label>
-            <input type="number" id="loan-due-day" class="input-control" min="1" max="31" value="5">
+            <label>Remaining Principal (₹) *</label>
+            <input type="number" class="input" id="loanRem" required min="0" />
           </div>
         </div>
-
+        <div class="form-row">
+          <div class="form-group">
+            <label>Interest Rate (%) *</label>
+            <input type="number" class="input" id="loanRate" required min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Due Day (1-31)</label>
+            <input type="number" class="input" id="loanDueDay" min="1" max="31" value="5" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" class="input" id="loanStartDate" />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp (Optional)</label>
+            <input class="input" id="loanPhone" placeholder="e.g. 9876543210" />
+          </div>
+        </div>
         <div class="form-group">
-          <label class="form-label" data-i18n="lblInterestStatus">Interest Status</label>
-          <select id="loan-status" class="select-control">
-            <option value="active" data-i18n="optStatusActive">Active (Monthly Interest Running)</option>
-            <option value="frozen" data-i18n="optStatusFrozen">Frozen (0% Interest — Principal Only)</option>
-          </select>
+          <label>Notes / Terms</label>
+          <input class="input" id="loanNotes" placeholder="e.g. Monthly interest via UPI" />
         </div>
-
-        <div class="form-group">
-          <label class="form-label" data-i18n="lblNotes">Notes / Terms</label>
-          <input type="text" id="loan-notes" class="input-control" placeholder="e.g., Agreed to freeze interest after 2 payments">
-        </div>
-
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('loan-modal')" data-i18n="btnCancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" data-i18n="btnSaveLoan">Save Loan</button>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" onclick="closeModal('loanModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Loan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 2: RECORD PAYMENT (AUTO-SPLIT INTEREST VS PRINCIPAL)
-       ========================================================================= -->
-  <div id="payment-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 class="modal-title" data-i18n="payModalTitle">Record Payment</h3>
-          <div id="pay-modal-subtitle" style="font-size: 12px; color: var(--text-muted);"></div>
-        </div>
-        <button type="button" class="close-btn" onclick="closeModal('payment-modal')">×</button>
+  <!-- Record Payment Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Record Payment</h3>
+        <button class="btn btn-sm" onclick="closeModal('payModal')">✕</button>
       </div>
-
-      <form id="payment-form" onsubmit="savePaymentForm(event)">
-        <input type="hidden" id="pay-loan-id">
-
-        <div class="form-grid">
+      <form onsubmit="savePayment(event)">
+        <input type="hidden" id="payLoanId" />
+        <div class="form-group">
+          <label>Lender</label>
+          <input class="input" id="payLoanName" readonly style="background:var(--surface-alt); font-weight:700;" />
+        </div>
+        <div class="form-row">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblPayDate">Payment Date *</label>
-            <input type="date" id="pay-date" class="input-control" required="">
+            <label>Payment Date *</label>
+            <input type="date" class="input" id="payDate" required />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="lblPayMode">Payment Mode</label>
-            <select id="pay-mode" class="select-control">
-              <option value="UPI">UPI / GPay / PhonePe</option>
+            <label>Payment Mode</label>
+            <select class="select" id="payMode">
+              <option value="UPI / Online">UPI / Online</option>
               <option value="Cash">Cash</option>
-              <option value="Bank Transfer">Bank Transfer / NEFT</option>
+              <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
               <option value="Cheque">Cheque</option>
             </select>
           </div>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" data-i18n="lblTotalPayAmt">Total Amount Paid Now (₹) *</label>
-          <input type="number" id="pay-amount" class="input-control" required="" min="1" step="any" oninput="recalcPaymentSplit(true)">
-        </div>
-
-        <div class="form-grid">
+        <div class="form-row">
           <div class="form-group">
-            <label class="form-label" data-i18n="lblIntPortion">Interest Settled (₹) [Editable]</label>
-            <input type="number" id="pay-interest-part" class="input-control" min="0" step="any" oninput="recalcPaymentSplit(false)">
+            <label>Interest Paid (₹)</label>
+            <input type="number" class="input" id="payInt" min="0" value="0" oninput="updatePayTotal()" />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="lblPrinPortion">Principal Reduced (₹)</label>
-            <input type="number" id="pay-principal-part" class="input-control" min="0" step="any" readonly="" style="background: var(--bg-subtle); font-weight: 800; color: var(--primary);">
+            <label>Principal Paid (₹)</label>
+            <input type="number" class="input" id="payPrin" min="0" value="0" oninput="updatePayTotal()" />
           </div>
         </div>
-
-        <div class="split-preview-box">
-          <div class="split-row">
-            <span data-i18n="prevNewRem">New Remaining Principal:</span>
-            <strong id="prev-new-rem">₹0</strong>
-          </div>
-          <div class="split-row">
-            <span data-i18n="prevNextInt">Next Month's New Interest:</span>
-            <strong id="prev-next-int" style="color: var(--primary);">₹0</strong>
-          </div>
-        </div>
-
         <div class="form-group">
-          <label class="form-label" data-i18n="lblPayNote">Payment Note (Optional)</label>
-          <input type="text" id="pay-note" class="input-control" placeholder="e.g., Paid monthly interest + ₹10,000 principal cut">
+          <label>Total Amount Paid (₹)</label>
+          <input type="number" class="input" id="payTotal" readonly style="background:var(--primary-soft); font-weight:800; color:var(--primary);" />
         </div>
-
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('payment-modal')" data-i18n="btnCancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" data-i18n="btnConfirmPay">Save Payment &amp; Receipt</button>
+        <div class="form-group">
+          <label>Remark / Reference</label>
+          <input class="input" id="payNote" placeholder="e.g. Monthly interest + principal part payment" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" onclick="closeModal('payModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Update Balance</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 3: CLOUD & BACKUP (GOOGLE SHEETS AUTO-SYNC + AUTO-PULL + SCHEDULE)
-       ========================================================================= -->
-  <div id="backup-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width: 660px;">
-      <div class="modal-header">
-        <div>
-          <h3 class="modal-title" data-i18n="backupModalTitle">Cloud &amp; Backup Settings</h3>
-          <div style="font-size: 12px; color: var(--text-muted);" data-i18n="backupModalSubtitle">Cross-device Google Sheet Auto-Sync &amp; Daily/Weekly Backups</div>
-        </div>
-        <button type="button" class="close-btn" onclick="closeModal('backup-modal')">×</button>
+  <!-- Cloud & Google Sheet Sync Modal -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Google Sheet Cloud Sync &amp; Backup</h3>
+        <button class="btn btn-sm" onclick="closeModal('cloudModal')">✕</button>
       </div>
-
-      <!-- Google Sheets Auto-Sync & Startup Auto-Pull -->
-      <div class="section-card sky">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-          <div style="flex: 1; min-width: 220px;">
-            <strong style="font-size: 14px;" data-i18n="cloudSyncTitle">Google Sheets Live Auto-Sync &amp; Auto-Pull</strong>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;" data-i18n="cloudSyncDesc">Saves every change to Google Sheet AND automatically loads latest data on phone &amp; PC startup.</p>
-          </div>
-          <label style="display: inline-flex; align-items: center; gap: 6px; background: #fff; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--sky-border); font-size: 12px; font-weight: 700; cursor: pointer;">
-            <input type="checkbox" id="cloud-auto-sync-toggle" onchange="saveCloudSettings()">
-            <span data-i18n="lblAutoSyncToggle">Auto-Sync on Every Change</span>
-          </label>
-        </div>
-
-        <div style="margin-top: 10px;">
-          <label class="form-label" data-i18n="lblWebAppUrl">Google Apps Script Web App URL:</label>
-          <input type="url" id="cloud-webapp-url" class="input-control" style="font-size: 12px;" onchange="saveCloudSettings()" placeholder="https://script.google.com/macros/s/.../exec">
-
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
-            <button type="button" class="btn btn-sky btn-sm" onclick="syncToGoogleSheet(true)" data-i18n="btnSyncPush">Sync Now (Push)</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="pullFromGoogleSheet(true)" data-i18n="btnSyncPull">Load from Sheet (Pull)</button>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 11px;">
-            <span id="cloud-last-synced-text" style="color: var(--text-secondary);">Not synced yet</span>
-            <button type="button" style="background: none; border: none; color: var(--sky); font-weight: 700; cursor: pointer; text-decoration: underline;" onclick="toggleAppsScriptHelper()" data-i18n="btnShowScript">1-Click Setup: Copy Google Apps Script Code</button>
-          </div>
-        </div>
-
-        <div id="apps-script-helper" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sky-border);">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <span style="font-size: 11px; font-weight: 600;">Google Sheet → Extensions → Apps Script → Deploy as Web App (Anyone):</span>
-            <button type="button" class="btn btn-dark btn-sm" onclick="copyAppsScriptCode()" data-i18n="btnCopyScript">Copy Script Code</button>
-          </div>
-          <pre id="apps-script-code-box" class="code-pre">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var payload = JSON.parse(e.postData.contents);
-
-  var rawSheet = ss.getSheetByName("JSON_Backup") || ss.insertSheet("JSON_Backup");
-  rawSheet.clear();
-  rawSheet.appendRow(["Last Synced", "Raw JSON Data"]);
-  rawSheet.appendRow([new Date().toLocaleString("en-IN"), JSON.stringify(payload)]);
-
-  var loanSheet = ss.getSheetByName("Loans_List") || ss.insertSheet("Loans_List");
-  loanSheet.clear();
-  loanSheet.appendRow(["Lender Name", "Category", "Original Principal", "Remaining Principal", "Rate (%/mo)", "Status", "Due Day", "Notes"]);
-  (payload.loans || []).forEach(function(l) {
-    loanSheet.appendRow([l.lender, l.category, l.originalPrincipal, l.remainingPrincipal, l.rate, l.status, l.dueDay, l.notes || ""]);
-  });
-
-  var paySheet = ss.getSheetByName("Payment_History") || ss.insertSheet("Payment_History");
-  paySheet.clear();
-  paySheet.appendRow(["Date", "Lender", "Mode", "Total Paid", "Interest Settled", "Principal Reduced", "Remaining After", "Note"]);
-  (payload.payments || []).forEach(function(p) {
-    paySheet.appendRow([p.date, p.lender, p.mode, p.totalAmount, p.interestPaid, p.principalPaid, p.remainingAfter, p.note || ""]);
-  });
-
-  return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
-}
-
-function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var rawSheet = ss.getSheetByName("JSON_Backup");
-  if (!rawSheet || rawSheet.getLastRow() &lt; 2) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "empty" })).setMimeType(ContentService.MimeType.JSON);
-  }
-  var jsonStr = rawSheet.getRange(2, 2).getValue();
-  return ContentService.createTextOutput(jsonStr).setMimeType(ContentService.MimeType.JSON);
-}
-
-function createScheduledBackup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var folders = DriveApp.getFoldersByName("DebtClear_Auto_Backups");
-  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder("DebtClear_Auto_Backups");
-  var dateStr = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd_HH-mm");
-  DriveApp.getFileById(ss.getId()).makeCopy("DebtClear_Backup_" + dateStr, folder);
-}</pre>
-        </div>
+      <div class="form-group">
+        <label>Google Apps Script Web App URL</label>
+        <input class="input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color:var(--muted); display:block; margin-top:4px;">Paste the same Web App URL on both Laptop &amp; Mobile to keep data synced automatically.</small>
       </div>
-
-      <!-- Offline Device Auto-Backup Schedule -->
-      <div class="section-card">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-          <div style="flex: 1; min-width: 220px;">
-            <strong style="font-size: 14px;" data-i18n="autoBackupTitle">Device Auto-Backup Schedule (Offline)</strong>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;" data-i18n="autoBackupDesc">Automatically downloads a JSON backup file when opened after the selected interval.</p>
-          </div>
-          <select id="auto-backup-freq" class="select-control" style="width: auto;" onchange="updateAutoBackupSettings()">
-            <option value="off" data-i18n="freqOff">Off (Manual Only)</option>
-            <option value="daily" data-i18n="freqDaily">Daily (Every 24 hrs)</option>
-            <option value="weekly" data-i18n="freqWeekly">Weekly (Every 7 days)</option>
-          </select>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color); font-size: 12px;">
-          <div><span style="color: var(--text-muted);" data-i18n="lblLastBackup">Last Auto-Backup:</span> <strong id="info-last-backup">Never</strong></div>
-          <div><span style="color: var(--text-muted);" data-i18n="lblNextBackup">Next Scheduled:</span> <strong id="info-next-backup" style="color: var(--primary);">Disabled</strong></div>
-        </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="autoSyncCheck" style="width:16px; height:16px;" />
+        <label for="autoSyncCheck" style="margin:0;">Auto-Sync on Every Change &amp; App Open</label>
       </div>
-
-      <!-- Export & Import Actions -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px;">
-        <button type="button" class="btn btn-emerald-soft btn-sm" onclick="exportCSV()" data-i18n="btnExportCsv">Export Excel / CSV</button>
-        <button type="button" class="btn btn-amber-soft btn-sm" onclick="exportJSON(false)" data-i18n="btnExportJson">Export JSON Backup</button>
-        <button type="button" class="btn btn-dark btn-sm" onclick="downloadIndexHtml()" data-i18n="downloadHtmlBtn">Download index.html</button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-primary" onclick="saveCloudSettings(true)">Save &amp; Push to Sheet</button>
+        <button class="btn btn-info" onclick="pullFromCloud(true)">Pull / Load from Sheet</button>
+        <button class="btn" onclick="copyAppsScript()">Copy Apps Script Code</button>
       </div>
-
-      <div class="form-group" style="padding-top: 10px; border-top: 1px solid var(--border-color);">
-        <label class="form-label" data-i18n="lblImportJson">Restore from JSON Backup File:</label>
-        <input type="file" accept=".json" class="input-control" style="font-size: 12px;" onchange="importJSON(event)">
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border-color);">
-        <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoData()" data-i18n="btnResetDemo">Reset Demo Data</button>
-        <button type="button" class="btn btn-rose-soft btn-sm" onclick="clearSampleData()" data-i18n="btnEraseAll">Clear Sample / Erase All</button>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-sm" onclick="exportJSON()">Download JSON Backup</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          Restore JSON <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
       </div>
     </div>
   </div>
 
-  <!-- TOAST MESSAGE -->
-  <div id="toast-box" class="toast">
-    <span id="toast-text"></span>
-    <button type="button" style="background: none; border: none; color: #fff; font-weight: 800; cursor: pointer;" onclick="hideToast()">✕</button>
-  </div>
-
-  <!-- SAFE EMBEDDED STATE CONTAINER -->
-  <script type="application/json" id="embedded-debtclear-data">{"isSample":true,"language":"en","updatedAt":0,"autoBackupFreq":"off","lastAutoBackupAt":null,"cloudWebAppUrl":"","cloudAutoSync":false,"lastCloudSyncAt":null,"loans":[{"id":"loan_1","lender":"Ramesh Ji Financer","category":"Private Market Loan","originalPrincipal":300000,"remainingPrincipal":250000,"rate":3.5,"dueDay":5,"status":"active","notes":"High interest market loan — target principal first"},{"id":"loan_2","lender":"Agarwal Traders (Hand Loan)","category":"Business Hand Loan","originalPrincipal":150000,"remainingPrincipal":120000,"rate":2,"dueDay":10,"status":"active","notes":"Monthly interest paid via UPI"},{"id":"loan_3","lender":"Suresh Bhai (Interest Frozen)","category":"Chit/Committee","originalPrincipal":180000,"remainingPrincipal":90000,"rate":2.5,"dueDay":15,"status":"frozen","notes":"Agreed to freeze further interest if cleared in 3 installments"}],"payments":[{"id":"pay_101","loanId":"loan_1","lender":"Ramesh Ji Financer","date":"2026-12-05","mode":"UPI","totalAmount":58750,"interestPaid":8750,"principalPaid":50000,"remainingAfter":250000,"note":"Monthly interest + ₹50,000 principal cut"},{"id":"pay_102","loanId":"loan_3","lender":"Suresh Bhai (Interest Frozen)","date":"2026-12-01","mode":"Cash","totalAmount":30000,"interestPaid":0,"principalPaid":30000,"remainingAfter":90000,"note":"Installment 1 of frozen principal"}]}</script>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. PWA MANIFEST & INSTALL PROMPT SETUP (FULL-SCREEN MOBILE APP SUPPORT)
-    // =========================================================================
-    (function setupPwaManifest() {
-      try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#059669"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="280">₹</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-        const manifest = {
-          name: 'DebtClear — Private & Market Loan Manager',
-          short_name: 'DebtClear',
-          description: 'Track market loans, freeze interest, generate WhatsApp receipts, and sync with Google Sheets.',
-          start_url: window.location.href.split('#')[0],
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#f1f5f9',
-          theme_color: '#059669',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        const linkEl = document.getElementById('pwa-manifest-link');
-        if (linkEl) linkEl.setAttribute('href', manifestUrl);
-      } catch (e) {
-        // Ignore if sandboxed
-      }
+    // PWA Dynamic Manifest
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="110" fill="#ffffff">₹</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+      const manifest = {
+        name: "DebtClear Loan Manager",
+        short_name: "DebtClear",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#0f766e",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
     })();
 
-    let deferredInstallPrompt = null;
+    let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      deferredInstallPrompt = e;
-      const installBtn = document.getElementById('btn-install-pwa');
-      if (installBtn) installBtn.classList.remove('hidden');
+      deferredPrompt = e;
+      document.getElementById('installAppBtn').classList.remove('hidden');
     });
 
-    async function triggerPwaInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice.outcome === 'accepted') {
-        document.getElementById('btn-install-pwa').classList.add('hidden');
-      }
-      deferredInstallPrompt = null;
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installAppBtn').classList.add('hidden');
     }
 
-    function updateHeaderEnvironmentButtons() {
-      const isHostedHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const isInIframe = window.self !== window.top;
-      const dlBtn = document.getElementById('btn-download-html');
+    const STORAGE_KEY = 'debtclear_v2_data';
+    const CLOUD_KEY = 'debtclear_v2_cloud';
 
-      // Show Download index.html in preview/iframe or local file, hide when hosted on GitHub Pages or installed as PWA
-      if (dlBtn) {
-        if ((isHostedHttp && !isInIframe) || isStandalone) {
-          dlBtn.classList.add('hidden');
-        } else {
-          dlBtn.classList.remove('hidden');
-        }
-      }
-    }
-
-    // =========================================================================
-    // 2. TRANSLATIONS (ENGLISH, HINDI, HINGLISH)
-    // =========================================================================
-    const I18N = {
-      en: {
-        pwaBadge: 'PWA App',
-        appSubtitle: 'Private & Market Loan Manager',
-        installAppBtn: 'Install App',
-        downloadHtmlBtn: 'Download index.html',
-        cloudBackupBtn: 'Cloud & Backup',
-        addLoanBtn: 'Add Loan',
-        sampleBannerTitle: 'Sample Market Loans Loaded:',
-        sampleBannerText: 'Explore interest vs. principal tracking or clear sample data to start entering your own loans.',
-        clearSampleBtn: 'Clear Sample Data',
-        kpiOrigTitle: 'Total Original Principal',
-        kpiRemTitle: 'Remaining Principal (Active Debt)',
-        kpiIntTitle: 'Monthly Interest Burden',
-        kpiIntSub: 'Excludes frozen & closed loans',
-        kpiTotalPaidTitle: 'Total Paid Till Date',
-        tabLoans: 'Loans & Ledger',
-        tabHistory: 'Payment History & Receipts',
-        tabPlanner: 'Payoff Simulator',
-        filterAll: 'All Loans',
-        filterActive: 'Active (Interest Running)',
-        filterFrozen: 'Frozen (0% Interest)',
-        filterClosed: 'Closed (Paid Off)',
-        sortRateDesc: 'Highest Interest First',
-        sortRemAsc: 'Smallest Balance First',
-        sortRemDesc: 'Largest Balance First',
-        historyHeading: 'Payment History & Principal Reduction Log',
-        historySub: 'Send instant WhatsApp receipts or copy proof of payment formatted in your selected language.',
-        btnExportCsv: 'Export Excel / CSV',
-        thDate: 'Date',
-        thLender: 'Lender',
-        thMode: 'Mode',
-        thTotalPaid: 'Total Paid',
-        thIntSettled: 'Interest Settled',
-        thPrinReduced: 'Principal Reduced',
-        thBalAfter: 'Remaining Balance',
-        thReceipt: 'WhatsApp / Copy',
-        plannerHeading: 'Break the Endless Interest Loop (Payoff Simulator)',
-        plannerDesc: 'Enter how much extra principal you can pay off every month (after covering monthly interest) to see your exact debt-free timeline.',
-        lblMonthlyBudget: 'Monthly Principal Reduction Budget (₹):',
-        lblStrategy: 'Payoff Strategy:',
-        stratAvalanche: 'Avalanche (Highest Interest Rate First — Saves Max Interest)',
-        stratSnowball: 'Snowball (Smallest Remaining Balance First — Quick Wins)',
-        planMonthsLabel: 'Time to 100% Debt-Free',
-        planTotalIntLabel: 'Estimated Future Interest',
-        planIntNote: 'Stops completely once closed',
-        planTotalOutflowLabel: 'Month-1 Total Outflow',
-        thMonth: 'Month',
-        thInterestPaid: 'Monthly Interest',
-        thPrinCut: 'Principal Reduced',
-        thRemTotal: 'Remaining Debt',
-        thClosedLoans: 'Loans Closed',
-        addLoanModalTitle: 'Add Market / Private Loan',
-        editLoanModalTitle: 'Edit Loan Details',
-        lblLenderName: 'Lender / Party Name *',
-        lblCategory: 'Category',
-        lblOrigPrin: 'Original Principal (₹) *',
-        lblRemPrin: 'Remaining Principal (₹) *',
-        lblRateValue: 'Monthly Interest Rate (%) *',
-        lblDueDay: 'Monthly Due Day (1–31)',
-        lblInterestStatus: 'Interest Status',
-        optStatusActive: 'Active (Monthly Interest Running)',
-        optStatusFrozen: 'Frozen (0% Interest — Principal Only)',
-        lblNotes: 'Notes / Terms',
-        btnCancel: 'Cancel',
-        btnSaveLoan: 'Save Loan',
-        payModalTitle: 'Record Payment',
-        lblPayDate: 'Payment Date *',
-        lblPayMode: 'Payment Mode',
-        lblTotalPayAmt: 'Total Amount Paid Now (₹) *',
-        lblIntPortion: 'Interest Settled (₹) [Editable]',
-        lblPrinPortion: 'Principal Reduced (₹)',
-        prevNewRem: 'New Remaining Principal:',
-        prevNextInt: "Next Month's New Interest:",
-        lblPayNote: 'Payment Note (Optional)',
-        btnConfirmPay: 'Save Payment & Receipt',
-        backupModalTitle: 'Cloud & Backup Settings',
-        backupModalSubtitle: 'Cross-device Google Sheet Auto-Sync & Daily/Weekly Backups',
-        cloudSyncTitle: 'Google Sheets Live Auto-Sync & Auto-Pull',
-        cloudSyncDesc: 'Saves every change to Google Sheet AND automatically loads latest data on phone & PC startup.',
-        lblAutoSyncToggle: 'Auto-Sync on Every Change',
-        lblWebAppUrl: 'Google Apps Script Web App URL:',
-        btnSyncPush: 'Sync Now (Push)',
-        btnSyncPull: 'Load from Sheet (Pull)',
-        btnShowScript: '1-Click Setup: Copy Google Apps Script Code',
-        btnCopyScript: 'Copy Script Code',
-        autoBackupTitle: 'Device Auto-Backup Schedule (Offline)',
-        autoBackupDesc: 'Automatically downloads a JSON backup file when opened after the selected interval.',
-        freqOff: 'Off (Manual Only)',
-        freqDaily: 'Daily (Every 24 hrs)',
-        freqWeekly: 'Weekly (Every 7 days)',
-        lblLastBackup: 'Last Auto-Backup:',
-        lblNextBackup: 'Next Scheduled:',
-        btnExportJson: 'Export JSON Backup',
-        lblImportJson: 'Restore from JSON Backup File:',
-        btnResetDemo: 'Reset Demo Data',
-        btnEraseAll: 'Clear Sample / Erase All',
-        btnRecordPay: 'Record Payment',
-        btnFreeze: 'Freeze Interest',
-        btnUnfreeze: 'Unfreeze Interest',
-        btnEdit: 'Edit',
-        btnDelete: 'Delete',
-        toastDownloaded: 'index.html downloaded! Upload it to GitHub Pages to install as a full-screen mobile app.',
-        toastCopied: 'Copied to clipboard!',
-        toastLoanSaved: 'Loan saved to ledger.',
-        toastPaySaved: 'Payment recorded & remaining principal updated!',
-        toastDataCleared: 'Sample data cleared. Tap "+ Add Loan" to enter your own loans.',
-        toastAutoBackupSaved: 'Scheduled Auto-Backup (.json) saved!',
-        toastCloudSynced: 'Synced to Google Sheet successfully!',
-        toastCloudPulled: 'Latest data loaded from Google Sheet!'
-      },
-      hi: {
-        pwaBadge: 'PWA ऐप',
-        appSubtitle: 'प्राइवेट और मार्केट लोन मैनेजर',
-        installAppBtn: 'ऐप इंस्टॉल करें',
-        downloadHtmlBtn: 'index.html डाउनलोड करें',
-        cloudBackupBtn: 'क्लाउड और बैकअप',
-        addLoanBtn: 'नया लोन जोड़ें',
-        sampleBannerTitle: 'सैंपल मार्केट लोन लोड हैं:',
-        sampleBannerText: 'ब्याज और मूलधन का हिसाब देखें या अपना असली डेटा डालने के लिए सैंपल डेटा हटाएं।',
-        clearSampleBtn: 'सैंपल डेटा हटाएं',
-        kpiOrigTitle: 'कुल शुरुआती मूलधन',
-        kpiRemTitle: 'बकाया मूलधन (Active Debt)',
-        kpiIntTitle: 'मासिक ब्याज का बोझ',
-        kpiIntSub: 'फ्रीज़ और बंद लोन को छोड़कर',
-        kpiTotalPaidTitle: 'अब तक कुल भुगतान',
-        tabLoans: 'लोन और खाता बही',
-        tabHistory: 'भुगतान इतिहास और रसीद',
-        tabPlanner: 'कर्ज मुक्ति प्लानर',
-        filterAll: 'सभी लोन',
-        filterActive: 'सक्रिय (ब्याज चालू)',
-        filterFrozen: 'फ्रीज़ (0% ब्याज)',
-        filterClosed: 'बंद (पूरा चुकता)',
-        sortRateDesc: 'सबसे ज्यादा ब्याज पहले',
-        sortRemAsc: 'सबसे कम बकाया पहले',
-        sortRemDesc: 'सबसे ज्यादा बकाया पहले',
-        historyHeading: 'भुगतान इतिहास और मूलधन कटौती का रिकॉर्ड',
-        historySub: 'चुनी हुई भाषा में सीधे WhatsApp रसीद भेजें या कॉपी करें।',
-        btnExportCsv: 'Excel / CSV डाउनलोड',
-        thDate: 'तारीख',
-        thLender: 'लेनदार',
-        thMode: 'माध्यम',
-        thTotalPaid: 'कुल भुगतान',
-        thIntSettled: 'ब्याज जमा',
-        thPrinReduced: 'मूलधन कम हुआ',
-        thBalAfter: 'नया बकाया',
-        thReceipt: 'WhatsApp / कॉपी',
-        plannerHeading: 'अंतहीन ब्याज चक्र तोड़ें (कर्ज मुक्ति प्लानर)',
-        plannerDesc: 'हर महीने ब्याज के अलावा आप कितना अतिरिक्त मूलधन चुका सकते हैं, वह डालें और कर्ज-मुक्त होने की तारीख देखें।',
-        lblMonthlyBudget: 'मासिक मूलधन कटौती बजट (₹):',
-        lblStrategy: 'चुकाने की रणनीति:',
-        stratAvalanche: 'एवलांच (सबसे ज्यादा ब्याज पहले — अधिकतम ब्याज बचत)',
-        stratSnowball: 'स्नोबॉल (सबसे छोटा लोन पहले — जल्दी राहत)',
-        planMonthsLabel: '100% कर्ज-मुक्त होने का समय',
-        planTotalIntLabel: 'अनुमानित भविष्य का ब्याज',
-        planIntNote: 'लोन बंद होते ही ब्याज रुक जाएगा',
-        planTotalOutflowLabel: 'पहले महीने का कुल खर्च',
-        thMonth: 'माह',
-        thInterestPaid: 'मासिक ब्याज',
-        thPrinCut: 'मूलधन कम हुआ',
-        thRemTotal: 'शेष कर्ज',
-        thClosedLoans: 'बंद हुए लोन',
-        addLoanModalTitle: 'नया मार्केट / प्राइवेट लोन जोड़ें',
-        editLoanModalTitle: 'लोन विवरण बदलें',
-        lblLenderName: 'लेनदार / पार्टी का नाम *',
-        lblCategory: 'श्रेणी',
-        lblOrigPrin: 'शुरुआती मूलधन (₹) *',
-        lblRemPrin: 'बकाया मूलधन (₹) *',
-        lblRateValue: 'मासिक ब्याज दर (%) *',
-        lblDueDay: 'मासिक किस्त तारीख (1–31)',
-        lblInterestStatus: 'ब्याज की स्थिति',
-        optStatusActive: 'सक्रिय (मासिक ब्याज चालू है)',
-        optStatusFrozen: 'फ्रीज़ (0% ब्याज — केवल मूलधन)',
-        lblNotes: 'नोट्स / शर्तें',
-        btnCancel: 'रद्द करें',
-        btnSaveLoan: 'लोन सेव करें',
-        payModalTitle: 'भुगतान दर्ज करें',
-        lblPayDate: 'भुगतान की तारीख *',
-        lblPayMode: 'भुगतान का माध्यम',
-        lblTotalPayAmt: 'अभी दी गई कुल राशि (₹) *',
-        lblIntPortion: 'ब्याज में जमा (₹) [बदल सकते हैं]',
-        lblPrinPortion: 'मूलधन में कमी (₹)',
-        prevNewRem: 'नया बकाया मूलधन:',
-        prevNextInt: 'अगले महीने का नया ब्याज:',
-        lblPayNote: 'टिप्पणी (वैकल्पिक)',
-        btnConfirmPay: 'भुगतान सेव करें और रसीद बनाएं',
-        backupModalTitle: 'क्लाउड और बैकअप सेटिंग्स',
-        backupModalSubtitle: 'फ़ोन और PC के बीच Google Sheet ऑटो-सिंक और बैकअप',
-        cloudSyncTitle: 'Google Sheets लाइव ऑटो-सिंक और ऑटो-लोड',
-        cloudSyncDesc: 'हर बदलाव Google Sheet में सेव होता है और ऐप खुलने पर फ़ोन व PC में अपने आप लोड होता है।',
-        lblAutoSyncToggle: 'हर बदलाव पर ऑटो-सिंक करें',
-        lblWebAppUrl: 'Google Apps Script Web App URL:',
-        btnSyncPush: 'अभी सिंक करें (Push)',
-        btnSyncPull: 'Sheet से डेटा लोड करें (Pull)',
-        btnShowScript: '1-क्लिक सेटअप: Google Apps Script कोड कॉपी करें',
-        btnCopyScript: 'स्क्रिप्ट कोड कॉपी करें',
-        autoBackupTitle: 'डिवाइस ऑटो-बैकअप शेड्यूल (ऑफ़लाइन)',
-        autoBackupDesc: 'तय समय पूरा होने पर ऐप खोलते ही अपने आप JSON बैकअप डाउनलोड होगा।',
-        freqOff: 'बंद (केवल मैनुअल)',
-        freqDaily: 'दैनिक (हर 24 घंटे में)',
-        freqWeekly: 'साप्ताहिक (हर 7 दिन में)',
-        lblLastBackup: 'पिछला ऑटो-बैकअप:',
-        lblNextBackup: 'अगला शेड्यूल:',
-        btnExportJson: 'JSON बैकअप लें',
-        lblImportJson: 'JSON बैकअप फ़ाइल से डेटा वापस लाएं:',
-        btnResetDemo: 'डेमो डेटा वापस लाएं',
-        btnEraseAll: 'सारा डेटा मिटाएं',
-        btnRecordPay: 'भुगतान दर्ज करें',
-        btnFreeze: 'ब्याज रोकें',
-        btnUnfreeze: 'ब्याज चालू करें',
-        btnEdit: 'बदलें',
-        btnDelete: 'हटाएं',
-        toastDownloaded: 'index.html डाउनलोड हो गया! इसे GitHub Pages पर अपलोड करके मोबाइल ऐप की तरह इंस्टॉल करें।',
-        toastCopied: 'क्लिपबोर्ड पर कॉपी हो गया!',
-        toastLoanSaved: 'लोन सेव हो गया।',
-        toastPaySaved: 'भुगतान दर्ज हो गया और बकाया मूलधन कम हो गया!',
-        toastDataCleared: 'सैंपल डेटा हटा दिया गया। अपना लोन जोड़ने के लिए "+ नया लोन जोड़ें" दबाएं।',
-        toastAutoBackupSaved: 'शेड्यूल ऑटो-बैकअप (.json) सेव हो गया!',
-        toastCloudSynced: 'Google Sheet में डेटा सिंक हो गया!',
-        toastCloudPulled: 'Google Sheet से ताज़ा डेटा लोड हो गया!'
-      },
-      hinglish: {
-        pwaBadge: 'PWA App',
-        appSubtitle: 'Private & Market Loan Manager',
-        installAppBtn: 'Install App',
-        downloadHtmlBtn: 'Download index.html',
-        cloudBackupBtn: 'Cloud & Backup',
-        addLoanBtn: 'Naya Loan Jodein',
-        sampleBannerTitle: 'Sample Market Loans Loaded Hain:',
-        sampleBannerText: 'Byaj aur asli (principal) ka hisab dekhein ya apna data dalne ke liye sample data hatayein.',
-        clearSampleBtn: 'Sample Data Hatayein',
-        kpiOrigTitle: 'Kul Shuruati Asli (Principal)',
-        kpiRemTitle: 'Baaki Asli Udhaar (Active Debt)',
-        kpiIntTitle: 'Mahine Ka Byaj Bojh',
-        kpiIntSub: 'Frozen aur closed loans ko chhod kar',
-        kpiTotalPaidTitle: 'Ab Tak Total Diya Gaya',
-        tabLoans: 'Loans & Hisab Kitab',
-        tabHistory: 'Payment History & Receipt',
-        tabPlanner: 'Payoff Simulator',
-        filterAll: 'Saare Loans',
-        filterActive: 'Active (Byaj Chalu)',
-        filterFrozen: 'Frozen (0% Byaj)',
-        filterClosed: 'Closed (Chukta)',
-        sortRateDesc: 'Sabse Zyada Byaj Pehle',
-        sortRemAsc: 'Sabse Chhota Loan Pehle',
-        sortRemDesc: 'Sabse Bada Loan Pehle',
-        historyHeading: 'Payment History Aur Asli Kam Hone Ka Record',
-        historySub: 'Chuni hui language mein seedha WhatsApp receipt bhejein ya copy karein.',
-        btnExportCsv: 'Excel / CSV Download',
-        thDate: 'Date',
-        thLender: 'Lender',
-        thMode: 'Mode',
-        thTotalPaid: 'Total Diya',
-        thIntSettled: 'Byaj Mein Gaya',
-        thPrinReduced: 'Asli Kam Hua',
-        thBalAfter: 'Naya Baaki',
-        thReceipt: 'WhatsApp / Copy',
-        plannerHeading: 'Endless Byaj Ka Loop Todein (Payoff Simulator)',
-        plannerDesc: 'Har mahine byaj ke alawa aap kitna extra asli (principal) kam kar sakte hain wo daalein aur debt-free date dekhein.',
-        lblMonthlyBudget: 'Har Mahine Principal Kam Karne Ka Budget (₹):',
-        lblStrategy: 'Chukane Ka Tareeka:',
-        stratAvalanche: 'Avalanche (Sabse Zyada Byaj Pehle — Max Bachat)',
-        stratSnowball: 'Snowball (Sabse Chhota Loan Pehle — Jaldi Relief)',
-        planMonthsLabel: '100% Debt-Free Hone Ka Samay',
-        planTotalIntLabel: 'Aage Ka Anumanit Byaj',
-        planIntNote: 'Loan band hote hi byaj ruk jayega',
-        planTotalOutflowLabel: 'Pehle Mahine Ka Total Kharch',
-        thMonth: 'Mahina',
-        thInterestPaid: 'Mahine Ka Byaj',
-        thPrinCut: 'Asli Kam Hua',
-        thRemTotal: 'Baaki Udhaar',
-        thClosedLoans: 'Band Hue Loans',
-        addLoanModalTitle: 'Naya Market / Private Loan Jodein',
-        editLoanModalTitle: 'Loan Details Edit Karein',
-        lblLenderName: 'Lender / Party Ka Naam *',
-        lblCategory: 'Category',
-        lblOrigPrin: 'Shuruati Asli Udhaar (₹) *',
-        lblRemPrin: 'Baaki Asli Rakam (₹) *',
-        lblRateValue: 'Mahine Ka Byaj Rate (%) *',
-        lblDueDay: 'Mahine Ki Due Date (1–31)',
-        lblInterestStatus: 'Byaj Status',
-        optStatusActive: 'Active (Mahine Ka Byaj Chalu Hai)',
-        optStatusFrozen: 'Frozen (0% Byaj — Sirf Asli)',
-        lblNotes: 'Notes / Shartein',
-        btnCancel: 'Cancel',
-        btnSaveLoan: 'Loan Save Karein',
-        payModalTitle: 'Payment Record Karein',
-        lblPayDate: 'Payment Date *',
-        lblPayMode: 'Payment Mode',
-        lblTotalPayAmt: 'Abhi Diya Gaya Total Paisa (₹) *',
-        lblIntPortion: 'Byaj Mein Gaya (₹) [Edit Kar Sakte Hain]',
-        lblPrinPortion: 'Asli Kam Hua (₹)',
-        prevNewRem: 'Naya Baaki Asli:',
-        prevNextInt: 'Agle Mahine Ka Naya Byaj:',
-        lblPayNote: 'Payment Note (Optional)',
-        btnConfirmPay: 'Payment Save Karein & Receipt',
-        backupModalTitle: 'Cloud & Backup Settings',
-        backupModalSubtitle: 'Phone aur PC ke beech Google Sheet Auto-Sync & Backup',
-        cloudSyncTitle: 'Google Sheets Live Auto-Sync & Auto-Pull',
-        cloudSyncDesc: 'Har entry Google Sheet mein save hoti hai aur app khulte hi phone aur PC par apne aap load hoti hai.',
-        lblAutoSyncToggle: 'Har Entry Par Auto-Sync Karein',
-        lblWebAppUrl: 'Google Apps Script Web App URL:',
-        btnSyncPush: 'Abhi Sync Karein (Push)',
-        btnSyncPull: 'Sheet Se Load Karein (Pull)',
-        btnShowScript: '1-Click Setup: Google Apps Script Code Copy Karein',
-        btnCopyScript: 'Script Code Copy Karein',
-        autoBackupTitle: 'Device Auto-Backup Schedule (Offline)',
-        autoBackupDesc: 'Chuna hua samay poora hote hi app kholne par apne aap JSON backup download hoga.',
-        freqOff: 'Off (Sirf Manual)',
-        freqDaily: 'Daily (Har 24 ghante mein)',
-        freqWeekly: 'Weekly (Har 7 din mein)',
-        lblLastBackup: 'Pichhla Auto-Backup:',
-        lblNextBackup: 'Agla Scheduled:',
-        btnExportJson: 'JSON Backup Lein',
-        lblImportJson: 'JSON Backup File Se Data Restore Karein:',
-        btnResetDemo: 'Demo Data Wapas Layein',
-        btnEraseAll: 'Saara Data Mitayein',
-        btnRecordPay: 'Payment Karein',
-        btnFreeze: 'Byaj Rokein',
-        btnUnfreeze: 'Byaj Chalu Karein',
-        btnEdit: 'Edit',
-        btnDelete: 'Delete',
-        toastDownloaded: 'index.html download ho gaya! Ise GitHub Pages par daal kar full-screen mobile app install karein.',
-        toastCopied: 'Clipboard par copy ho gaya!',
-        toastLoanSaved: 'Loan save ho gaya.',
-        toastPaySaved: 'Payment save ho gayi aur baaki asli kam ho gaya!',
-        toastDataCleared: 'Sample data hat gaya. Apna loan add karne ke liye "+ Naya Loan Jodein" dabayein.',
-        toastAutoBackupSaved: 'Scheduled Auto-Backup (.json) save ho gaya!',
-        toastCloudSynced: 'Google Sheet mein data sync ho gaya!',
-        toastCloudPulled: 'Google Sheet se latest data load ho gaya!'
-      }
-    };
-
-    // =========================================================================
-    // 3. DEFAULT REALISTIC INDIAN MARKET LOAN SAMPLE DATA
-    // =========================================================================
-    const STORAGE_KEY = 'debtclear_pwa_v1';
-
-    const DEFAULT_SAMPLE_DATA = {
-      isSample: true,
-      language: 'en',
-      updatedAt: 0,
-      autoBackupFreq: 'off',
-      lastAutoBackupAt: null,
-      cloudWebAppUrl: '',
-      cloudAutoSync: false,
-      lastCloudSyncAt: null,
+    const DEFAULT_DATA = {
       loans: [
-        {
-          id: 'loan_1',
-          lender: 'Ramesh Ji Financer',
-          category: 'Private Market Loan',
-          originalPrincipal: 300000,
-          remainingPrincipal: 250000,
-          rate: 3.5,
-          dueDay: 5,
-          status: 'active',
-          notes: 'High interest market loan — target principal first'
-        },
-        {
-          id: 'loan_2',
-          lender: 'Agarwal Traders (Hand Loan)',
-          category: 'Business Hand Loan',
-          originalPrincipal: 150000,
-          remainingPrincipal: 120000,
-          rate: 2.0,
-          dueDay: 10,
-          status: 'active',
-          notes: 'Monthly interest paid via UPI'
-        },
-        {
-          id: 'loan_3',
-          lender: 'Suresh Bhai (Interest Frozen)',
-          category: 'Chit/Committee',
-          originalPrincipal: 180000,
-          remainingPrincipal: 90000,
-          rate: 2.5,
-          dueDay: 15,
-          status: 'frozen',
-          notes: 'Agreed to freeze further interest if cleared in 3 installments'
-        }
+        { id: 'L1', name: 'Ramesh Ji Financier', category: 'Private Market Loan', orig: 300000, rem: 250000, rate: 3.5, rateType: 'monthly', dueDay: 5, startDate: '2026-08-05', phone: '', notes: 'High interest market loan — target principal first', frozen: false },
+        { id: 'L2', name: 'Agarwal Traders (Hand Loan)', category: 'Business Hand Loan', orig: 150000, rem: 120000, rate: 2.0, rateType: 'monthly', dueDay: 10, startDate: '2026-09-10', phone: '', notes: 'Monthly interest paid via UPI', frozen: false }
       ],
-      payments: [
-        {
-          id: 'pay_101',
-          loanId: 'loan_1',
-          lender: 'Ramesh Ji Financer',
-          date: '2026-12-05',
-          mode: 'UPI',
-          totalAmount: 58750,
-          interestPaid: 8750,
-          principalPaid: 50000,
-          remainingAfter: 250000,
-          note: 'Monthly interest + ₹50,000 principal cut'
-        },
-        {
-          id: 'pay_102',
-          loanId: 'loan_3',
-          lender: 'Suresh Bhai (Interest Frozen)',
-          date: '2026-12-01',
-          mode: 'Cash',
-          totalAmount: 30000,
-          interestPaid: 0,
-          principalPaid: 30000,
-          remainingAfter: 90000,
-          note: 'Installment 1 of frozen principal'
-        }
-      ]
+      payments: []
     };
 
-    // =========================================================================
-    // 4. STATE INITIALIZATION & STORAGE
-    // =========================================================================
-    let appState = loadInitialState();
+    let state = loadState();
+    let cloud = loadCloud();
+    let currentLang = 'en';
 
-    function loadInitialState() {
+    function loadState() {
       try {
-        const embeddedEl = document.getElementById('embedded-debtclear-data');
-        const embeddedText = embeddedEl ? embeddedEl.textContent.trim() : '';
-        if (embeddedText) {
-          const parsedEmbedded = JSON.parse(embeddedText);
-          const existingLocal = localStorage.getItem(STORAGE_KEY);
-          if (!existingLocal) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsedEmbedded));
-            return normalizeState(parsedEmbedded);
-          }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.loans)) return parsed;
         }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
 
-        const rawLocal = localStorage.getItem(STORAGE_KEY);
-        if (!rawLocal) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_DATA));
-          return normalizeState(JSON.parse(JSON.stringify(DEFAULT_SAMPLE_DATA)));
-        }
-        return normalizeState(JSON.parse(rawLocal));
-      } catch (err) {
-        return normalizeState(JSON.parse(JSON.stringify(DEFAULT_SAMPLE_DATA)));
+    function loadCloud() {
+      try {
+        const raw = localStorage.getItem(CLOUD_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { url: '', autoSync: true, lastSync: '' };
+    }
+
+    function saveState(skipCloud = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (!skipCloud && cloud.url && cloud.autoSync) {
+        pushToCloud(false);
       }
     }
 
-    function normalizeState(obj) {
-      return {
-        isSample: Boolean(obj.isSample),
-        language: obj.language || 'en',
-        updatedAt: Number(obj.updatedAt) || 0,
-        autoBackupFreq: obj.autoBackupFreq || 'off',
-        lastAutoBackupAt: obj.lastAutoBackupAt || null,
-        cloudWebAppUrl: obj.cloudWebAppUrl || '',
-        cloudAutoSync: Boolean(obj.cloudAutoSync),
-        lastCloudSyncAt: obj.lastCloudSyncAt || null,
-        loans: Array.isArray(obj.loans) ? obj.loans : [],
-        payments: Array.isArray(obj.payments) ? obj.payments : []
-      };
-    }
-
-    function saveState(triggerCloud = true) {
-      appState.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        if (triggerCloud && appState.cloudAutoSync && appState.cloudWebAppUrl && !appState.isSample) {
-          syncToGoogleSheet(false);
-        }
-      } catch (e) {
-        showToast('Storage notice: Please export a JSON backup file.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 5. FINANCIAL HELPERS (INDIAN NUMBERING & MONTHLY INTEREST)
-    // =========================================================================
     function formatINR(num) {
-      const val = Math.round(Number(num) || 0);
-      return '₹' + val.toLocaleString('en-IN');
+      const n = Math.round(Number(num) || 0);
+      return '₹' + n.toLocaleString('en-IN');
     }
 
     function getMonthlyInterest(loan) {
-      if (!loan || loan.status === 'frozen' || Number(loan.remainingPrincipal) <= 0) return 0;
-      const rem = Number(loan.remainingPrincipal) || 0;
-      const rate = Number(loan.rate) || 0;
-      return (rem * rate) / 100;
+      if (loan.frozen || Number(loan.rem) <= 0) return 0;
+      const r = Number(loan.rate) || 0;
+      const rem = Number(loan.rem) || 0;
+      return loan.rateType === 'yearly' ? (rem * (r / 100)) / 12 : rem * (r / 100);
     }
 
-    function t(key) {
-      const lang = appState.language || 'en';
-      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
-    }
+    function getDueStatus(loan) {
+      if (Number(loan.rem) <= 0) return { status: 'closed', diffDays: 999 };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const dueDay = Math.min(28, Math.max(1, Number(loan.dueDay) || 5));
+      const thisMonthDue = new Date(today.getFullYear(), today.getMonth(), dueDay);
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // =========================================================================
-    // 6. UI RENDERING
-    // =========================================================================
-    function setLanguage(lang) {
-      appState.language = lang;
-      saveState(false);
-      renderAll();
-    }
-
-    function applyTranslations() {
-      const lang = appState.language || 'en';
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      const activeLangBtn = document.getElementById('lang-' + lang);
-      if (activeLangBtn) activeLangBtn.classList.add('active');
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (key && t(key)) el.textContent = t(key);
-      });
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-btn-' + tabName).classList.add('active');
-      document.getElementById('tab-' + tabName).classList.add('active');
-      if (tabName === 'planner') renderPlanner();
-    }
-
-    function renderAll() {
-      applyTranslations();
-      refreshBackupStatusUI();
-
-      const sampleBanner = document.getElementById('sample-banner');
-      if (appState.isSample && appState.loans.length > 0) {
-        sampleBanner.classList.remove('hidden');
-      } else {
-        sampleBanner.classList.add('hidden');
+      // Check if payment already recorded this calendar month
+      const ym = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+      const paidThisMonth = (state.payments || []).some(p => p.loanId === loan.id && (p.date || '').startsWith(ym));
+      if (paidThisMonth) {
+        const nextDue = new Date(today.getFullYear(), today.getMonth() + 1, dueDay);
+        const daysLeft = Math.round((nextDue - today) / 86400000);
+        return { status: 'paid_month', diffDays: daysLeft };
       }
 
-      renderKPIs();
-      renderLoans();
-      renderHistory();
-      renderPlanner();
+      const diffDays = Math.round((thisMonthDue - today) / 86400000);
+      if (diffDays < 0) return { status: 'overdue', diffDays: Math.abs(diffDays) };
+      if (diffDays === 0) return { status: 'due_today', diffDays: 0 };
+      if (diffDays <= 4) return { status: 'due_soon', diffDays };
+      return { status: 'upcoming', diffDays };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const dict = {
+        en: { sub: 'Private & Market Loan Manager', add: 'Add Loan', cloud: 'Cloud & Backup', t1: 'Loans & Ledger', t2: 'Payment History & Receipts', t3: 'Payoff Simulator' },
+        hi: { sub: 'निजी और बाजार कर्ज हिसाब मैनेजर', add: 'नया कर्ज जोड़ें', cloud: 'क्लाउड बैकअप', t1: 'कर्ज सूची', t2: 'भुगतान रसीदें', t3: 'कर्ज मुक्ति प्लानर' },
+        hg: { sub: 'Private & Market Byaj Hisab Manager', add: 'Naya Loan Jodein', cloud: 'Cloud & Sync', t1: 'Loans & Hisab', t2: 'Payment Receipts', t3: 'Payoff Simulator' }
+      }[lang];
+      document.getElementById('subTitle').textContent = dict.sub;
+      document.querySelector('[data-i18n="addLoan"]').textContent = dict.add;
+      document.querySelector('[data-i18n="cloudBtn"]').textContent = dict.cloud;
+      document.getElementById('tab-loans').textContent = dict.t1;
+      document.getElementById('tab-history').textContent = dict.t2;
+      document.getElementById('tab-planner').textContent = dict.t3;
+    }
+
+    function switchTab(tab) {
+      ['loans', 'history', 'planner'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'planner') renderPlanner();
     }
 
     function renderKPIs() {
-      let totalOrig = 0;
-      let totalRem = 0;
-      let totalMonthlyInt = 0;
-      let activeCount = 0;
+      const loans = state.loans || [];
+      const activeLoans = loans.filter(l => Number(l.rem) > 0);
+      const totalOrig = loans.reduce((s, l) => s + (Number(l.orig) || 0), 0);
+      const totalRem = activeLoans.reduce((s, l) => s + (Number(l.rem) || 0), 0);
+      const monthlyInt = activeLoans.reduce((s, l) => s + getMonthlyInterest(l), 0);
+      const totalPaid = (state.payments || []).reduce((s, p) => s + (Number(p.total) || 0), 0);
+      const prinReduced = Math.max(0, totalOrig - totalRem);
+      const pct = totalOrig > 0 ? Math.round((prinReduced / totalOrig) * 100) : 0;
 
-      appState.loans.forEach(loan => {
-        const orig = Number(loan.originalPrincipal) || 0;
-        const rem = Number(loan.remainingPrincipal) || 0;
-        totalOrig += orig;
-        totalRem += rem;
-        if (rem > 0) {
-          activeCount++;
-          totalMonthlyInt += getMonthlyInterest(loan);
-        }
-      });
+      document.getElementById('kpiOrigVal').textContent = formatINR(totalOrig);
+      document.getElementById('kpiLoanCount').textContent = `${activeLoans.length} active / ${loans.length} total loans`;
+      document.getElementById('kpiRemVal').textContent = formatINR(totalRem);
+      document.getElementById('kpiPaidPct').textContent = `${pct}% principal paid off`;
+      document.getElementById('kpiIntVal').textContent = formatINR(monthlyInt);
+      document.getElementById('kpiPaidVal').textContent = formatINR(totalPaid);
+      document.getElementById('kpiPrinReduced').textContent = `${formatINR(prinReduced)} principal reduced`;
 
-      let totalPaid = 0;
-      let totalPrinCut = 0;
-      appState.payments.forEach(p => {
-        totalPaid += Number(p.totalAmount) || 0;
-        totalPrinCut += Number(p.principalPaid) || 0;
-      });
+      // Overdue Banner
+      const alerts = activeLoans
+        .map(l => ({ loan: l, due: getDueStatus(l) }))
+        .filter(x => x.due.status === 'overdue' || x.due.status === 'due_today');
 
-      const paidPct = totalOrig > 0 ? Math.round(((totalOrig - totalRem) / totalOrig) * 100) : 0;
+      const banner = document.getElementById('overdueBanner');
+      if (alerts.length > 0) {
+        banner.classList.add('show');
+        const totalDueInt = alerts.reduce((s, x) => s + getMonthlyInterest(x.loan), 0);
+        document.getElementById('overdueBannerTitle').textContent = `⚠️ ${alerts.length} Loan(s) Overdue or Due Today`;
+        document.getElementById('overdueBannerTotal').textContent = `Monthly Interest Due: ${formatINR(totalDueInt)}`;
+        document.getElementById('overdueChips').innerHTML = alerts.map(x => {
+          const label = x.due.status === 'overdue' ? `${x.due.diffDays}d overdue` : 'Due Today';
+          return `<div class="overdue-chip">
+            <strong>${escapeHtml(x.loan.name)}</strong>
+            <span class="pill pill-overdue">${label}</span>
+            <span>Int: <b>${formatINR(getMonthlyInterest(x.loan))}</b></span>
+            <button class="btn btn-sm btn-primary" onclick="openPayModal('${x.loan.id}')">Pay</button>
+          </div>`;
+        }).join('');
+      } else {
+        banner.classList.remove('show');
+      }
+    }
 
-      document.getElementById('kpi-orig-principal').textContent = formatINR(totalOrig);
-      document.getElementById('kpi-loan-count').textContent = `${activeCount} active / ${appState.loans.length} total loans`;
-      document.getElementById('kpi-rem-principal').textContent = formatINR(totalRem);
-      document.getElementById('kpi-paid-off-pct').textContent = `${Math.max(0, paidPct)}% principal paid off`;
-      document.getElementById('kpi-monthly-interest').textContent = formatINR(totalMonthlyInt);
-      document.getElementById('kpi-total-paid').textContent = formatINR(totalPaid);
-      document.getElementById('kpi-total-prin-cut').textContent = `${formatINR(totalPrinCut)} principal reduced`;
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     function renderLoans() {
-      const container = document.getElementById('loans-container');
-      const query = (document.getElementById('search-loans').value || '').toLowerCase().trim();
-      const filterStatus = document.getElementById('filter-status').value;
-      const sortMode = document.getElementById('sort-loans').value;
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const sort = document.getElementById('sortSelect').value;
 
-      let filtered = appState.loans.filter(loan => {
-        const matchesText = loan.lender.toLowerCase().includes(query) ||
-          (loan.notes || '').toLowerCase().includes(query) ||
-          (loan.category || '').toLowerCase().includes(query);
-        if (!matchesText) return false;
-        const rem = Number(loan.remainingPrincipal) || 0;
-        if (filterStatus === 'active') return rem > 0 && loan.status !== 'frozen';
-        if (filterStatus === 'frozen') return rem > 0 && loan.status === 'frozen';
-        if (filterStatus === 'closed') return rem <= 0;
+      let list = (state.loans || []).filter(l => {
+        const text = `${l.name} ${l.category} ${l.notes}`.toLowerCase();
+        if (q && !text.includes(q)) return false;
+        const due = getDueStatus(l);
+        if (status === 'overdue') return Number(l.rem) > 0 && (due.status === 'overdue' || due.status === 'due_today' || due.status === 'due_soon');
+        if (status === 'active') return Number(l.rem) > 0 && !l.frozen;
+        if (status === 'frozen') return Number(l.rem) > 0 && l.frozen;
+        if (status === 'closed') return Number(l.rem) <= 0;
         return true;
       });
 
-      filtered.sort((a, b) => {
-        const aClosed = (Number(a.remainingPrincipal) || 0) <= 0 ? 1 : 0;
-        const bClosed = (Number(b.remainingPrincipal) || 0) <= 0 ? 1 : 0;
-        if (aClosed !== bClosed) return aClosed - bClosed;
-
-        if (sortMode === 'rateDesc') {
-          const aFrozen = a.status === 'frozen' ? 1 : 0;
-          const bFrozen = b.status === 'frozen' ? 1 : 0;
-          if (aFrozen !== bFrozen) return aFrozen - bFrozen;
-          return (Number(b.rate) || 0) - (Number(a.rate) || 0);
-        }
-        if (sortMode === 'remAsc') return (Number(a.remainingPrincipal) || 0) - (Number(b.remainingPrincipal) || 0);
-        if (sortMode === 'remDesc') return (Number(b.remainingPrincipal) || 0) - (Number(a.remainingPrincipal) || 0);
-        return 0;
+      list.sort((a, b) => {
+        const da = getDueStatus(a), db = getDueStatus(b);
+        const rank = s => s.status === 'overdue' ? 0 : s.status === 'due_today' ? 1 : s.status === 'due_soon' ? 2 : 3;
+        if (sort === 'overdue' && rank(da) !== rank(db)) return rank(da) - rank(db);
+        if (sort === 'balance_asc') return Number(a.rem) - Number(b.rem);
+        if (sort === 'balance_desc') return Number(b.rem) - Number(a.rem);
+        const ra = a.rateType === 'yearly' ? a.rate / 12 : a.rate;
+        const rb = b.rateType === 'yearly' ? b.rate / 12 : b.rate;
+        return rb - ra;
       });
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="font-weight: 800; font-size: 15px; color: var(--text-main);">No loans found</p>
-          <p style="font-size: 13px; margin-top: 4px;">Tap "+ ${escapeHtml(t('addLoanBtn'))}" at the top to add your market or private loan.</p>
-        </div>`;
+      const container = document.getElementById('loanList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card-box" style="text-align:center; color:var(--muted);">No loans found. Click <b>+ Add Loan</b> to add one.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(loan => {
-        const orig = Number(loan.originalPrincipal) || 0;
-        const rem = Number(loan.remainingPrincipal) || 0;
-        const rate = Number(loan.rate) || 0;
-        const mInt = getMonthlyInterest(loan);
-        const isClosed = rem <= 0;
-        const isFrozen = loan.status === 'frozen' && !isClosed;
-        const paidPct = orig > 0 ? Math.min(100, Math.max(0, Math.round(((orig - rem) / orig) * 100))) : 100;
+      container.innerHTML = list.map(l => {
+        const rem = Number(l.rem) || 0;
+        const orig = Math.max(rem, Number(l.orig) || 0);
+        const paidOff = Math.max(0, orig - rem);
+        const pct = orig > 0 ? Math.round((paidOff / orig) * 100) : 100;
+        const mInt = getMonthlyInterest(l);
+        const due = getDueStatus(l);
 
-        let rateBadgeClass = 'badge rate-med';
-        let rateLabel = `${rate}% / mo`;
-        if (isClosed) {
-          rateBadgeClass = 'badge closed';
-          rateLabel = 'PAID OFF';
-        } else if (isFrozen) {
-          rateBadgeClass = 'badge frozen';
-          rateLabel = '0% (FROZEN)';
-        } else if (rate >= 3) {
-          rateBadgeClass = 'badge rate-high';
-        }
+        let dueBadge = `<span class="pill">Due: ${l.dueDay || 5}th</span>`;
+        if (rem <= 0) dueBadge = `<span class="pill pill-closed">✓ Closed</span>`;
+        else if (due.status === 'overdue') dueBadge = `<span class="pill pill-overdue">OVERDUE (${due.diffDays} days late)</span>`;
+        else if (due.status === 'due_today') dueBadge = `<span class="pill pill-overdue">Due Today (${l.dueDay}th)</span>`;
+        else if (due.status === 'due_soon') dueBadge = `<span class="pill pill-duesoon">Due in ${due.diffDays} days (${l.dueDay}th)</span>`;
+        else if (due.status === 'paid_month') dueBadge = `<span class="pill pill-closed">✓ Paid This Month</span>`;
 
-        const cardClasses = ['loan-card'];
-        if (isFrozen) cardClasses.push('frozen');
-        if (isClosed) cardClasses.push('paid-off');
+        const rateText = l.frozen
+          ? `<span class="pill pill-frozen">❄️ Interest Frozen</span>`
+          : `<span class="pill pill-rate">${l.rate}% / ${l.rateType === 'yearly' ? 'yr' : 'mo'}</span>`;
+
+        const cardClass = rem <= 0 ? 'closed' : l.frozen ? 'frozen' : (due.status === 'overdue' || due.status === 'due_today') ? 'overdue-card' : '';
 
         return `
-          <div class="${cardClasses.join(' ')}">
-            <div>
+          <div class="loan-card ${cardClass}">
+            <div class="loan-top">
               <div>
-                <div class="lender-name">${escapeHtml(loan.lender)}</div>
-                <div class="badge-row">
-                  <span class="badge">${escapeHtml(loan.category || 'Private Market Loan')}</span>
-                  <span class="${rateBadgeClass}">${escapeHtml(rateLabel)}</span>
-                  <span class="badge">Due: ${escapeHtml(loan.dueDay || 5)}th</span>
+                <div class="loan-title">${escapeHtml(l.name)}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="pill">${escapeHtml(l.category || 'Loan')}</span>
+                  ${rateText}
+                  ${dueBadge}
                 </div>
               </div>
+              <div style="font-size:12px; color:var(--muted);">Paid Off: <b>${formatINR(paidOff)}</b></div>
+            </div>
 
-              <div class="loan-metrics" style="margin-top: 12px;">
-                <div class="metric-item">
-                  <span>Original</span>
-                  <strong>${formatINR(orig)}</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Remaining</span>
-                  <strong style="color: ${isClosed ? 'var(--primary)' : 'var(--rose)'};">${formatINR(rem)}</strong>
-                </div>
-                <div class="metric-item">
-                  <span>Monthly Interest</span>
-                  <strong style="color: ${isFrozen || isClosed ? 'var(--sky)' : 'var(--amber)'};">${formatINR(mInt)}</strong>
-                </div>
-              </div>
+            <div class="loan-metrics">
+              <div class="metric-item"><small>Original</small><strong>${formatINR(orig)}</strong></div>
+              <div class="metric-item"><small>Remaining</small><strong class="${rem > 0 ? 'text-danger' : 'text-primary'}">${formatINR(rem)}</strong></div>
+              <div class="metric-item"><small>Monthly Interest</small><strong class="text-warning">${formatINR(mInt)}</strong></div>
+            </div>
 
-              <div style="margin-top: 10px;">
-                <div class="progress-labels">
-                  <span>Principal Paid Off: ${paidPct}%</span>
-                  <span>Paid: ${formatINR(Math.max(0, orig - rem))}</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: ${paidPct}%;"></div>
-                </div>
-              </div>
-
-              ${loan.notes ? `<div class="loan-note" style="margin-top: 10px;">📝 ${escapeHtml(loan.notes)}</div>` : ''}
+            <div class="progress-wrap">
+              <div class="progress-head"><span>Principal Paid Off: ${pct}%</span><span>${l.notes ? escapeHtml(l.notes) : ''}</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
             </div>
 
             <div class="loan-actions">
-              ${!isClosed ? `<button type="button" class="btn btn-primary btn-sm" onclick="openPaymentModal('${loan.id}')">₹ ${escapeHtml(t('btnRecordPay'))}</button>` : ''}
-              ${!isClosed ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleFreezeLoan('${loan.id}')">${isFrozen ? '🔥 ' + escapeHtml(t('btnUnfreeze')) : '❄️ ' + escapeHtml(t('btnFreeze'))}</button>` : ''}
-              <button type="button" class="btn btn-outline btn-sm" onclick="openLoanModal('${loan.id}')">${escapeHtml(t('btnEdit'))}</button>
-              <button type="button" class="btn btn-rose-soft btn-sm" onclick="deleteLoan('${loan.id}')">${escapeHtml(t('btnDelete'))}</button>
+              ${rem > 0 ? `<button class="btn btn-sm btn-primary" onclick="openPayModal('${l.id}')">₹ Record Payment</button>` : ''}
+              ${rem > 0 ? `<button class="btn btn-sm" onclick="toggleFreeze('${l.id}')">${l.frozen ? '🔥 Unfreeze Interest' : '❄️ Freeze Interest'}</button>` : ''}
+              <button class="btn btn-sm" onclick="openLoanModal('${l.id}')">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteLoan('${l.id}')">Delete</button>
             </div>
           </div>
         `;
@@ -2387,641 +1106,413 @@ function createScheduledBackup() {
     }
 
     function renderHistory() {
-      const tbody = document.getElementById('history-tbody');
-      if (!appState.payments || appState.payments.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">No payments recorded yet.</td></tr>`;
+      const tbody = document.getElementById('historyBody');
+      const payments = [...(state.payments || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (payments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No payments recorded yet.</td></tr>`;
         return;
       }
-
-      const sorted = [...appState.payments].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-      tbody.innerHTML = sorted.map(p => {
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(buildReceiptText(p))}`;
-        return `
-          <tr>
-            <td style="white-space: nowrap;">${escapeHtml(p.date)}</td>
-            <td><strong>${escapeHtml(p.lender)}</strong>${p.note ? `<div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(p.note)}</div>` : ''}</td>
-            <td><span class="badge">${escapeHtml(p.mode || 'Cash')}</span></td>
-            <td><strong>${formatINR(p.totalAmount)}</strong></td>
-            <td style="color: var(--amber); font-weight: 700;">${formatINR(p.interestPaid)}</td>
-            <td style="color: var(--primary); font-weight: 800;">-${formatINR(p.principalPaid)}</td>
-            <td><strong>${formatINR(p.remainingAfter)}</strong></td>
-            <td style="white-space: nowrap;">
-              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-emerald-soft btn-sm">WhatsApp</a>
-              <button type="button" class="btn btn-outline btn-sm" onclick="copyPaymentReceipt('${p.id}')">Copy</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function buildReceiptText(p) {
-      const lang = appState.language || 'en';
-      if (lang === 'hi') {
-        return `✅ *भुगतान रसीद (DebtClear)*\nलेनदार: *${p.lender}*\nतारीख: ${p.date} (${p.mode})\nकुल भुगतान: *${formatINR(p.totalAmount)}*\n• ब्याज जमा: ${formatINR(p.interestPaid)}\n• मूलधन कम हुआ: ${formatINR(p.principalPaid)}\nशेष बकाया मूलधन: *${formatINR(p.remainingAfter)}*${p.note ? `\nनोट: ${p.note}` : ''}`;
-      }
-      if (lang === 'hinglish') {
-        return `✅ *Payment Receipt (DebtClear)*\nLender: *${p.lender}*\nDate: ${p.date} (${p.mode})\nTotal Diya: *${formatINR(p.totalAmount)}*\n• Byaj Mein Gaya: ${formatINR(p.interestPaid)}\n• Asli Kam Hua: ${formatINR(p.principalPaid)}\nBaaki Asli Udhaar: *${formatINR(p.remainingAfter)}*${p.note ? `\nNote: ${p.note}` : ''}`;
-      }
-      return `✅ *Payment Receipt (DebtClear)*\nLender: *${p.lender}*\nDate: ${p.date} (${p.mode})\nTotal Paid: *${formatINR(p.totalAmount)}*\n• Interest Settled: ${formatINR(p.interestPaid)}\n• Principal Reduced: ${formatINR(p.principalPaid)}\nRemaining Principal: *${formatINR(p.remainingAfter)}*${p.note ? `\nNote: ${p.note}` : ''}`;
-    }
-
-    function copyPaymentReceipt(payId) {
-      const p = appState.payments.find(item => item.id === payId);
-      if (p) copyTextToClipboard(buildReceiptText(p));
-    }
-
-    // =========================================================================
-    // 7. PAYOFF SIMULATOR (AVALANCHE VS. SNOWBALL)
-    // =========================================================================
-    function renderPlanner() {
-      const extraPrincipalBudget = Math.max(1000, Number(document.getElementById('planner-budget').value) || 0);
-      const strategy = document.getElementById('planner-strategy').value;
-      const tbody = document.getElementById('planner-tbody');
-
-      const activeLoans = appState.loans
-        .filter(l => (Number(l.remainingPrincipal) || 0) > 0)
-        .map(l => ({
-          id: l.id,
-          lender: l.lender,
-          rem: Number(l.remainingPrincipal) || 0,
-          rate: Number(l.rate) || 0,
-          status: l.status
-        }));
-
-      if (activeLoans.length === 0) {
-        document.getElementById('plan-months-val').textContent = '0 Months';
-        document.getElementById('plan-end-date').textContent = 'Already Debt-Free!';
-        document.getElementById('plan-total-int').textContent = '₹0';
-        document.getElementById('plan-month1-outflow').textContent = '₹0';
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">No active loans remaining!</td></tr>`;
-        return;
-      }
-
-      const simLoans = activeLoans.map(l => ({ ...l }));
-      let months = 0;
-      let totalFutureInterest = 0;
-      let month1Interest = 0;
-      const scheduleRows = [];
-
-      while (simLoans.some(l => l.rem > 0.5) && months < 120) {
-        months++;
-
-        if (strategy === 'avalanche') {
-          simLoans.sort((a, b) => {
-            if ((a.rem <= 0) !== (b.rem <= 0)) return (a.rem <= 0) ? 1 : -1;
-            if ((a.status === 'frozen') !== (b.status === 'frozen')) return (a.status === 'frozen') ? 1 : -1;
-            return b.rate - a.rate;
-          });
-        } else {
-          simLoans.sort((a, b) => {
-            if ((a.rem <= 0) !== (b.rem <= 0)) return (a.rem <= 0) ? 1 : -1;
-            return a.rem - b.rem;
-          });
-        }
-
-        let monthInt = 0;
-        simLoans.forEach(l => {
-          if (l.rem > 0 && l.status !== 'frozen') {
-            monthInt += (l.rem * l.rate) / 100;
-          }
-        });
-        if (months === 1) month1Interest = monthInt;
-        totalFutureInterest += monthInt;
-
-        let budgetLeft = extraPrincipalBudget;
-        const closedNames = [];
-
-        for (let i = 0; i < simLoans.length && budgetLeft > 0; i++) {
-          const l = simLoans[i];
-          if (l.rem <= 0) continue;
-          const cut = Math.min(l.rem, budgetLeft);
-          l.rem -= cut;
-          budgetLeft -= cut;
-          if (l.rem <= 0.5) {
-            l.rem = 0;
-            closedNames.push(l.lender);
-          }
-        }
-
-        const remTotal = simLoans.reduce((sum, l) => sum + l.rem, 0);
-        scheduleRows.push({
-          month: months,
-          monthInt,
-          prinCut: extraPrincipalBudget - budgetLeft,
-          remTotal,
-          closedNames
-        });
-      }
-
-      document.getElementById('plan-months-val').textContent = months < 120 ? `${months} Months` : '120+ Months';
-      const targetDate = new Date();
-      targetDate.setMonth(targetDate.getMonth() + months);
-      document.getElementById('plan-end-date').textContent = `Target: ${targetDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}`;
-      document.getElementById('plan-total-int').textContent = formatINR(totalFutureInterest);
-      document.getElementById('plan-month1-outflow').textContent = formatINR(month1Interest + extraPrincipalBudget);
-      document.getElementById('plan-month1-sub').textContent = `${formatINR(month1Interest)} int + ${formatINR(extraPrincipalBudget)} prin`;
-
-      tbody.innerHTML = scheduleRows.slice(0, 36).map(r => `
+      tbody.innerHTML = payments.map(p => `
         <tr>
-          <td><strong>Month ${r.month}</strong></td>
-          <td style="color: var(--amber);">${formatINR(r.monthInt)}</td>
-          <td style="color: var(--primary); font-weight: 700;">-${formatINR(r.prinCut)}</td>
-          <td><strong>${formatINR(r.remTotal)}</strong></td>
-          <td>${r.closedNames.length ? `<span class="badge closed">✅ ${escapeHtml(r.closedNames.join(', '))}</span>` : '—'}</td>
+          <td>${escapeHtml(p.date)}</td>
+          <td><b>${escapeHtml(p.loanName)}</b></td>
+          <td><b class="text-primary">${formatINR(p.total)}</b></td>
+          <td>Int: ${formatINR(p.interest)} | Prin: <b>${formatINR(p.principal)}</b></td>
+          <td>${escapeHtml(p.mode)} ${p.note ? '— ' + escapeHtml(p.note) : ''}</td>
+          <td><button class="btn btn-sm" onclick="shareWhatsApp('${p.id}')">WhatsApp Receipt</button></td>
         </tr>
       `).join('');
     }
 
-    // =========================================================================
-    // 8. LOAN CRUD & PAYMENT RECORDING
-    // =========================================================================
-    function openLoanModal(loanId = null) {
-      const form = document.getElementById('loan-form');
-      form.reset();
-      document.getElementById('edit-loan-id').value = loanId || '';
-      document.getElementById('loan-modal-title').textContent = loanId ? t('editLoanModalTitle') : t('addLoanModalTitle');
+    function renderPlanner() {
+      const budget = Math.max(1000, Number(document.getElementById('simBudget').value) || 100000);
+      const strategy = document.getElementById('simStrategy').value;
 
-      if (loanId) {
-        const loan = appState.loans.find(l => l.id === loanId);
-        if (loan) {
-          document.getElementById('loan-lender').value = loan.lender;
-          document.getElementById('loan-category').value = loan.category || 'Private Market Loan';
-          document.getElementById('loan-orig').value = loan.originalPrincipal;
-          document.getElementById('loan-rem').value = loan.remainingPrincipal;
-          document.getElementById('loan-rate').value = loan.rate;
-          document.getElementById('loan-due-day').value = loan.dueDay || 5;
-          document.getElementById('loan-status').value = loan.status || 'active';
-          document.getElementById('loan-notes').value = loan.notes || '';
-        }
-      }
-      openModal('loan-modal');
-    }
+      let active = (state.loans || [])
+        .filter(l => Number(l.rem) > 0)
+        .map(l => ({
+          id: l.id,
+          name: l.name,
+          bal: Number(l.rem),
+          rate: l.frozen ? 0 : (l.rateType === 'yearly' ? Number(l.rate) / 12 : Number(l.rate)),
+          frozen: !!l.frozen
+        }));
 
-    function syncRemainingOnNew() {
-      if (!document.getElementById('edit-loan-id').value) {
-        document.getElementById('loan-rem').value = document.getElementById('loan-orig').value;
-      }
-    }
-
-    function saveLoanForm(e) {
-      e.preventDefault();
-      const editId = document.getElementById('edit-loan-id').value;
-      const loanObj = {
-        id: editId || ('loan_' + Date.now()),
-        lender: document.getElementById('loan-lender').value.trim(),
-        category: document.getElementById('loan-category').value,
-        originalPrincipal: Math.max(0, Number(document.getElementById('loan-orig').value) || 0),
-        remainingPrincipal: Math.max(0, Number(document.getElementById('loan-rem').value) || 0),
-        rate: Math.max(0, Number(document.getElementById('loan-rate').value) || 0),
-        dueDay: Math.min(31, Math.max(1, Number(document.getElementById('loan-due-day').value) || 5)),
-        status: document.getElementById('loan-status').value,
-        notes: document.getElementById('loan-notes').value.trim()
-      };
-
-      if (appState.isSample && !editId) {
-        appState.isSample = false;
-      }
-
-      if (editId) {
-        const idx = appState.loans.findIndex(l => l.id === editId);
-        if (idx !== -1) appState.loans[idx] = loanObj;
-      } else {
-        appState.loans.unshift(loanObj);
-      }
-
-      saveState(true);
-      closeModal('loan-modal');
-      renderAll();
-      showToast(t('toastLoanSaved'));
-    }
-
-    function toggleFreezeLoan(loanId) {
-      const loan = appState.loans.find(l => l.id === loanId);
-      if (!loan) return;
-      loan.status = loan.status === 'frozen' ? 'active' : 'frozen';
-      saveState(true);
-      renderAll();
-    }
-
-    function deleteLoan(loanId) {
-      appState.loans = appState.loans.filter(l => l.id !== loanId);
-      saveState(true);
-      renderAll();
-    }
-
-    let currentPayLoan = null;
-
-    function openPaymentModal(loanId) {
-      const loan = appState.loans.find(l => l.id === loanId);
-      if (!loan) return;
-      currentPayLoan = loan;
-
-      document.getElementById('pay-loan-id').value = loan.id;
-      document.getElementById('pay-modal-subtitle').textContent = `${loan.lender} — Remaining: ${formatINR(loan.remainingPrincipal)}`;
-      document.getElementById('pay-date').value = new Date().toISOString().split('T')[0];
-      document.getElementById('pay-note').value = '';
-
-      const dueInt = Math.round(getMonthlyInterest(loan));
-      const suggestedPrincipal = Math.min(Number(loan.remainingPrincipal), 10000);
-      document.getElementById('pay-amount').value = dueInt + suggestedPrincipal;
-      document.getElementById('pay-interest-part').value = dueInt;
-
-      recalcPaymentSplit(true);
-      openModal('payment-modal');
-    }
-
-    function recalcPaymentSplit(autoSplitInterest) {
-      if (!currentPayLoan) return;
-      const totalPaid = Math.max(0, Number(document.getElementById('pay-amount').value) || 0);
-      const dueInt = Math.round(getMonthlyInterest(currentPayLoan));
-
-      let intPart = 0;
-      if (autoSplitInterest) {
-        intPart = Math.min(totalPaid, dueInt);
-        document.getElementById('pay-interest-part').value = intPart;
-      } else {
-        intPart = Math.min(totalPaid, Math.max(0, Number(document.getElementById('pay-interest-part').value) || 0));
-      }
-
-      const remBefore = Number(currentPayLoan.remainingPrincipal) || 0;
-      const prinPart = Math.min(remBefore, Math.max(0, totalPaid - intPart));
-      document.getElementById('pay-principal-part').value = prinPart;
-
-      const newRem = Math.max(0, remBefore - prinPart);
-      const nextInt = getMonthlyInterest({
-        ...currentPayLoan,
-        remainingPrincipal: newRem
-      });
-
-      document.getElementById('prev-new-rem').textContent = formatINR(newRem);
-      document.getElementById('prev-next-int').textContent = formatINR(nextInt);
-    }
-
-    function savePaymentForm(e) {
-      e.preventDefault();
-      if (!currentPayLoan) return;
-
-      const totalAmount = Math.max(0, Number(document.getElementById('pay-amount').value) || 0);
-      const interestPaid = Math.max(0, Number(document.getElementById('pay-interest-part').value) || 0);
-      const principalPaid = Math.max(0, Number(document.getElementById('pay-principal-part').value) || 0);
-      const newRem = Math.max(0, (Number(currentPayLoan.remainingPrincipal) || 0) - principalPaid);
-
-      currentPayLoan.remainingPrincipal = newRem;
-
-      const paymentRecord = {
-        id: 'pay_' + Date.now(),
-        loanId: currentPayLoan.id,
-        lender: currentPayLoan.lender,
-        date: document.getElementById('pay-date').value,
-        mode: document.getElementById('pay-mode').value,
-        totalAmount,
-        interestPaid,
-        principalPaid,
-        remainingAfter: newRem,
-        note: document.getElementById('pay-note').value.trim()
-      };
-
-      appState.payments.unshift(paymentRecord);
-      saveState(true);
-      closeModal('payment-modal');
-      renderAll();
-      showToast(t('toastPaySaved'));
-    }
-
-    // =========================================================================
-    // 9. DOWNLOAD INDEX.HTML FOR GITHUB PAGES / PWA HOSTING
-    // =========================================================================
-    function downloadIndexHtml() {
-      try {
-        const cloneDoc = document.documentElement.cloneNode(true);
-
-        const toastEl = cloneDoc.querySelector('#toast-box');
-        if (toastEl) toastEl.classList.remove('show');
-        const pullEl = cloneDoc.querySelector('#cloud-pull-banner');
-        if (pullEl) pullEl.classList.add('hidden');
-        cloneDoc.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-
-        const dataTag = cloneDoc.querySelector('#embedded-debtclear-data');
-        if (dataTag) {
-          const safeJson = JSON.stringify(appState).replace(/<\//g, '<\\/');
-          dataTag.textContent = safeJson;
-        }
-
-        const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(t('toastDownloaded'));
-      } catch (err) {
-        showToast('Could not generate index.html file.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 10. GOOGLE SHEETS AUTO-SYNC (PUSH) + STARTUP AUTO-PULL (GET) + BACKUPS
-    // =========================================================================
-    function openBackupModal() {
-      document.getElementById('auto-backup-freq').value = appState.autoBackupFreq || 'off';
-      document.getElementById('cloud-webapp-url').value = appState.cloudWebAppUrl || '';
-      document.getElementById('cloud-auto-sync-toggle').checked = Boolean(appState.cloudAutoSync);
-      refreshBackupStatusUI();
-      openModal('backup-modal');
-    }
-
-    function updateAutoBackupSettings() {
-      const freq = document.getElementById('auto-backup-freq').value;
-      appState.autoBackupFreq = freq;
-      if (freq !== 'off' && !appState.lastAutoBackupAt) {
-        exportJSON(true);
-      } else {
-        saveState(false);
-        refreshBackupStatusUI();
-      }
-    }
-
-    function checkScheduledAutoBackup() {
-      const freq = appState.autoBackupFreq || 'off';
-      if (freq === 'off' || appState.isSample) return;
-
-      const intervalMs = freq === 'daily' ? 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
-      const lastTime = appState.lastAutoBackupAt ? new Date(appState.lastAutoBackupAt).getTime() : 0;
-
-      if (!lastTime || (Date.now() - lastTime) >= intervalMs) {
-        exportJSON(true);
-      }
-    }
-
-    function refreshBackupStatusUI() {
-      const freq = appState.autoBackupFreq || 'off';
-      const lastEl = document.getElementById('info-last-backup');
-      const nextEl = document.getElementById('info-next-backup');
-      const cloudEl = document.getElementById('cloud-last-synced-text');
-      const dotEl = document.getElementById('sync-status-dot');
-
-      if (lastEl) {
-        lastEl.textContent = appState.lastAutoBackupAt
-          ? new Date(appState.lastAutoBackupAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
-          : 'Never';
-      }
-
-      if (nextEl) {
-        if (freq === 'off') {
-          nextEl.textContent = 'Disabled';
-        } else {
-          const intervalMs = freq === 'daily' ? 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
-          const base = appState.lastAutoBackupAt ? new Date(appState.lastAutoBackupAt).getTime() : Date.now();
-          nextEl.textContent = new Date(base + intervalMs).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-        }
-      }
-
-      if (cloudEl) {
-        cloudEl.textContent = appState.lastCloudSyncAt
-          ? `Last synced: ${new Date(appState.lastCloudSyncAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}`
-          : 'Not synced yet';
-      }
-
-      if (dotEl) {
-        dotEl.className = 'status-dot';
-        if (appState.cloudAutoSync && appState.cloudWebAppUrl) dotEl.classList.add('green');
-        else if (freq !== 'off') dotEl.classList.add('amber');
-      }
-    }
-
-    function saveCloudSettings() {
-      appState.cloudWebAppUrl = (document.getElementById('cloud-webapp-url').value || '').trim();
-      appState.cloudAutoSync = document.getElementById('cloud-auto-sync-toggle').checked;
-      saveState(false);
-      refreshBackupStatusUI();
-    }
-
-    async function syncToGoogleSheet(isManual = false) {
-      const urlInput = document.getElementById('cloud-webapp-url');
-      const url = (urlInput && urlInput.value ? urlInput.value : appState.cloudWebAppUrl || '').trim();
-      if (!url) {
-        if (isManual) showToast('Please paste your Google Apps Script Web App URL first.', 'error');
+      if (active.length === 0) {
+        document.getElementById('simSummary').textContent = 'All loans are already closed!';
+        document.getElementById('thisMonthPlanBox').innerHTML = '<b>🎉 Congratulations! Zero active loans remaining.</b>';
+        document.getElementById('simBody').innerHTML = '';
         return;
       }
 
-      appState.cloudWebAppUrl = url;
-      appState.updatedAt = Date.now();
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            updatedAt: appState.updatedAt,
-            syncedAt: new Date().toISOString(),
-            loans: appState.loans,
-            payments: appState.payments
-          })
+      active.sort((a, b) => {
+        if (strategy === 'snowball') return a.bal - b.bal;
+        if (b.rate !== a.rate) return b.rate - a.rate;
+        return a.bal - b.bal;
+      });
+
+      const rows = [];
+      let totalInterestPaid = 0;
+      let month = 0;
+      const now = new Date();
+
+      while (active.some(x => x.bal > 0) && month < 120) {
+        month++;
+        const dt = new Date(now.getFullYear(), now.getMonth() + month - 1, 1);
+        const monthLabel = dt.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+
+        let monthInt = 0;
+        active.forEach(x => {
+          if (x.bal > 0 && !x.frozen) {
+            monthInt += x.bal * (x.rate / 100);
+          }
         });
+        totalInterestPaid += monthInt;
 
-        appState.lastCloudSyncAt = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        refreshBackupStatusUI();
-        if (isManual) showToast(t('toastCloudSynced'));
-      } catch (err) {
-        if (isManual) showToast('Could not reach Google Sheet URL. Check internet or URL.', 'error');
+        let remBudget = budget;
+        const splits = [];
+        const closedNames = [];
+
+        for (const item of active) {
+          if (item.bal <= 0 || remBudget <= 0) continue;
+          const cut = Math.min(item.bal, remBudget);
+          const intForParty = item.frozen ? 0 : item.bal * (item.rate / 100);
+          item.bal -= cut;
+          remBudget -= cut;
+          const isClosed = item.bal <= 0;
+          if (isClosed) closedNames.push(item.name);
+          splits.push({
+            id: item.id,
+            name: item.name,
+            prinCut: cut,
+            intDue: intForParty,
+            balAfter: item.bal,
+            closed: isClosed
+          });
+        }
+
+        const totalDebtLeft = active.reduce((s, x) => s + x.bal, 0);
+        rows.push({ month, monthLabel, monthInt, splits, totalDebtLeft, closedNames });
       }
+
+      const finalMonth = rows[rows.length - 1]?.monthLabel || '';
+      document.getElementById('simSummary').innerHTML =
+        `Target Debt-Free Date: <b>${finalMonth} (${month} months)</b> &nbsp;|&nbsp; Total Future Interest: <b class="text-warning">${formatINR(totalInterestPaid)}</b>`;
+
+      // Render Month 1 Action Plan Cards
+      const m1 = rows[0];
+      if (m1) {
+        document.getElementById('thisMonthPlanBox').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:15px; color:#0f766e;">🎯 This Month's Principal Action Plan (${m1.monthLabel})</strong>
+            <span style="font-size:12.5px; color:#115e59;">Principal Budget: <b>${formatINR(budget)}</b></span>
+          </div>
+          <div class="action-cards">
+            ${m1.splits.map(sp => `
+              <div class="action-card">
+                <div style="font-weight:800; font-size:14.5px; margin-bottom:4px;">${escapeHtml(sp.name)}</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">
+                  Principal Cut: <b class="text-primary">${formatINR(sp.prinCut)}</b><br/>
+                  Monthly Interest: <b class="text-warning">${formatINR(sp.intDue)}</b><br/>
+                  Total to Pay: <b>${formatINR(sp.prinCut + sp.intDue)}</b>
+                  ${sp.closed ? '<span class="pill pill-closed" style="margin-left:4px;">Closes Loan!</span>' : `<br/><small>New Balance: ${formatINR(sp.balAfter)}</small>`}
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="openPayModal('${sp.id}', ${Math.round(sp.intDue)}, ${Math.round(sp.prinCut)})">₹ Pay ${escapeHtml(sp.name.split(' ')[0])} Now</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('simBody').innerHTML = rows.map(r => `
+        <tr>
+          <td><b>Month ${r.month}</b><br/><small style="color:var(--muted);">${r.monthLabel}</small></td>
+          <td class="text-warning"><b>${formatINR(r.monthInt)}</b></td>
+          <td>
+            ${r.splits.map(sp => `
+              <div style="margin-bottom:3px;">
+                <b class="text-primary">${escapeHtml(sp.name)}: -${formatINR(sp.prinCut)}</b>
+                <small style="color:var(--muted);">(${sp.closed ? 'Closed' : 'Left: ' + formatINR(sp.balAfter)})</small>
+              </div>
+            `).join('')}
+          </td>
+          <td><b>${formatINR(r.totalDebtLeft)}</b></td>
+          <td>${r.closedNames.length ? r.closedNames.map(n => `<span class="pill pill-closed">✓ ${escapeHtml(n)}</span>`).join(' ') : '—'}</td>
+        </tr>
+      `).join('');
     }
 
-    async function pullFromGoogleSheet(isManual = false) {
-      const urlInput = document.getElementById('cloud-webapp-url');
-      const url = (urlInput && urlInput.value ? urlInput.value : appState.cloudWebAppUrl || '').trim();
-      if (!url) {
-        if (isManual) showToast('Please paste your Google Apps Script Web App URL first.', 'error');
+    function openLoanModal(id = '') {
+      document.getElementById('editLoanId').value = id;
+      if (id) {
+        const l = state.loans.find(x => x.id === id);
+        if (!l) return;
+        document.getElementById('loanModalTitle').textContent = 'Edit Loan';
+        document.getElementById('loanName').value = l.name;
+        document.getElementById('loanCat').value = l.category || 'Private Market Loan';
+        document.getElementById('loanRateType').value = l.rateType || 'monthly';
+        document.getElementById('loanOrig').value = l.orig;
+        document.getElementById('loanRem').value = l.rem;
+        document.getElementById('loanRate').value = l.rate;
+        document.getElementById('loanDueDay').value = l.dueDay || 5;
+        document.getElementById('loanStartDate').value = l.startDate || '';
+        document.getElementById('loanPhone').value = l.phone || '';
+        document.getElementById('loanNotes').value = l.notes || '';
+      } else {
+        document.getElementById('loanModalTitle').textContent = 'Add Loan';
+        document.getElementById('loanName').value = '';
+        document.getElementById('loanOrig').value = '';
+        document.getElementById('loanRem').value = '';
+        document.getElementById('loanRate').value = '2';
+        document.getElementById('loanDueDay').value = '5';
+        document.getElementById('loanStartDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('loanPhone').value = '';
+        document.getElementById('loanNotes').value = '';
+      }
+      document.getElementById('loanModal').classList.add('open');
+    }
+
+    function saveLoan(e) {
+      e.preventDefault();
+      const id = document.getElementById('editLoanId').value;
+      const item = {
+        id: id || 'L' + Date.now(),
+        name: document.getElementById('loanName').value.trim(),
+        category: document.getElementById('loanCat').value,
+        rateType: document.getElementById('loanRateType').value,
+        orig: Number(document.getElementById('loanOrig').value) || 0,
+        rem: Number(document.getElementById('loanRem').value) || 0,
+        rate: Number(document.getElementById('loanRate').value) || 0,
+        dueDay: Number(document.getElementById('loanDueDay').value) || 5,
+        startDate: document.getElementById('loanStartDate').value,
+        phone: document.getElementById('loanPhone').value.trim(),
+        notes: document.getElementById('loanNotes').value.trim(),
+        frozen: id ? !!(state.loans.find(x => x.id === id)?.frozen) : false
+      };
+      if (id) {
+        const idx = state.loans.findIndex(x => x.id === id);
+        if (idx >= 0) state.loans[idx] = item;
+      } else {
+        state.loans.push(item);
+      }
+      closeModal('loanModal');
+      saveState();
+      showToast('Loan saved!');
+    }
+
+    function toggleFreeze(id) {
+      const l = state.loans.find(x => x.id === id);
+      if (!l) return;
+      l.frozen = !l.frozen;
+      saveState();
+      showToast(l.frozen ? 'Interest frozen for ' + l.name : 'Interest resumed for ' + l.name);
+    }
+
+    function deleteLoan(id) {
+      if (!confirm('Delete this loan entry?')) return;
+      state.loans = state.loans.filter(x => x.id !== id);
+      saveState();
+      showToast('Loan deleted');
+    }
+
+    function openPayModal(loanId, preInt = null, prePrin = 0) {
+      const l = state.loans.find(x => x.id === loanId);
+      if (!l) return;
+      document.getElementById('payLoanId').value = l.id;
+      document.getElementById('payLoanName').value = l.name;
+      document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('payInt').value = preInt !== null ? preInt : Math.round(getMonthlyInterest(l));
+      document.getElementById('payPrin').value = prePrin;
+      document.getElementById('payNote').value = '';
+      updatePayTotal();
+      document.getElementById('payModal').classList.add('open');
+    }
+
+    function updatePayTotal() {
+      const i = Number(document.getElementById('payInt').value) || 0;
+      const p = Number(document.getElementById('payPrin').value) || 0;
+      document.getElementById('payTotal').value = i + p;
+    }
+
+    function savePayment(e) {
+      e.preventDefault();
+      const loanId = document.getElementById('payLoanId').value;
+      const l = state.loans.find(x => x.id === loanId);
+      if (!l) return;
+      const interest = Number(document.getElementById('payInt').value) || 0;
+      const principal = Number(document.getElementById('payPrin').value) || 0;
+      const total = interest + principal;
+      if (total <= 0) {
+        alert('Enter an amount greater than 0');
         return;
       }
-
-      const banner = document.getElementById('cloud-pull-banner');
-      if (!isManual && banner) banner.classList.remove('hidden');
-
-      try {
-        const res = await fetch(url, { method: 'GET' });
-        const remote = await res.json();
-
-        if (remote && Array.isArray(remote.loans) && Array.isArray(remote.payments)) {
-          const remoteTime = Number(remote.updatedAt) || 0;
-          if (isManual || appState.isSample || remoteTime > (appState.updatedAt || 0)) {
-            appState.loans = remote.loans;
-            appState.payments = remote.payments;
-            appState.isSample = false;
-            appState.updatedAt = remoteTime || Date.now();
-            appState.lastCloudSyncAt = new Date().toISOString();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            renderAll();
-            if (isManual) showToast(t('toastCloudPulled'));
-          }
-        } else if (isManual) {
-          showToast('No saved backup found in Google Sheet yet.', 'error');
-        }
-      } catch (err) {
-        if (isManual) showToast('Could not load from Google Sheet. Ensure doGet(e) is deployed.', 'error');
-      } finally {
-        if (banner) banner.classList.add('hidden');
-      }
-    }
-
-    function toggleAppsScriptHelper() {
-      document.getElementById('apps-script-helper').classList.toggle('hidden');
-    }
-
-    function copyAppsScriptCode() {
-      copyTextToClipboard(document.getElementById('apps-script-code-box').textContent);
-    }
-
-    function exportJSON(isAuto = false) {
-      const nowIso = new Date().toISOString();
-      appState.lastAutoBackupAt = nowIso;
-      saveState(false);
-      refreshBackupStatusUI();
-
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      const prefix = isAuto ? 'DebtClear_AutoBackup_' : 'DebtClear_Backup_';
-      a.download = `${prefix}${nowIso.split('T')[0]}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(isAuto ? t('toastAutoBackupSaved') : 'JSON backup file downloaded.');
-    }
-
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (evt) {
-        try {
-          const parsed = JSON.parse(evt.target.result);
-          if (Array.isArray(parsed.loans) && Array.isArray(parsed.payments)) {
-            appState = normalizeState(parsed);
-            appState.isSample = false;
-            saveState(true);
-            renderAll();
-            closeModal('backup-modal');
-            showToast('Backup restored successfully!');
-          } else {
-            showToast('Invalid JSON backup file.', 'error');
-          }
-        } catch (err) {
-          showToast('Error reading backup file.', 'error');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function exportCSV() {
-      const rows = [
-        ['SECTION', 'Lender', 'Category / Mode', 'Original / Total Paid', 'Remaining Balance', 'Rate / Interest Settled', 'Principal Reduced', 'Status / Date', 'Notes']
-      ];
-      appState.loans.forEach(l => {
-        rows.push(['LOAN', l.lender, l.category, l.originalPrincipal, l.remainingPrincipal, `${l.rate}%/mo`, (l.originalPrincipal - l.remainingPrincipal), l.status, l.notes || '']);
+      l.rem = Math.max(0, (Number(l.rem) || 0) - principal);
+      state.payments.push({
+        id: 'P' + Date.now(),
+        loanId: l.id,
+        loanName: l.name,
+        date: document.getElementById('payDate').value,
+        mode: document.getElementById('payMode').value,
+        interest,
+        principal,
+        total,
+        remAfter: l.rem,
+        note: document.getElementById('payNote').value.trim()
       });
-      appState.payments.forEach(p => {
-        rows.push(['PAYMENT', p.lender, p.mode, p.totalAmount, p.remainingAfter, p.interestPaid, p.principalPaid, p.date, p.note || '']);
-      });
-
-      const csvContent = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `DebtClear_Ledger_${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Excel / CSV report downloaded.');
+      closeModal('payModal');
+      saveState();
+      showToast('Payment recorded & balance updated!');
     }
 
-    function clearSampleData() {
-      appState = {
-        ...appState,
-        isSample: false,
-        loans: [],
-        payments: []
-      };
-      saveState(false);
-      closeModal('backup-modal');
-      renderAll();
-      showToast(t('toastDataCleared'));
-    }
-
-    function resetDemoData() {
-      const keepLang = appState.language || 'en';
-      appState = normalizeState(JSON.parse(JSON.stringify(DEFAULT_SAMPLE_DATA)));
-      appState.language = keepLang;
-      saveState(false);
-      closeModal('backup-modal');
-      renderAll();
-      showToast('Demo sample data restored.');
-    }
-
-    // =========================================================================
-    // 11. MODALS, CLIPBOARD & TOAST UTILITIES
-    // =========================================================================
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
+    function shareWhatsApp(payId) {
+      const p = state.payments.find(x => x.id === payId);
+      if (!p) return;
+      const l = state.loans.find(x => x.id === p.loanId);
+      const msg = `*PAYMENT RECEIPT — DebtClear*%0A` +
+        `Party: *${encodeURIComponent(p.loanName)}*%0A` +
+        `Date: ${encodeURIComponent(p.date)}%0A` +
+        `Interest Paid: ₹${p.interest.toLocaleString('en-IN')}%0A` +
+        `Principal Paid: ₹${p.principal.toLocaleString('en-IN')}%0A` +
+        `*Total Paid: ₹${p.total.toLocaleString('en-IN')}* (${encodeURIComponent(p.mode)})%0A` +
+        `Remaining Principal: *₹${(p.remAfter ?? l?.rem ?? 0).toLocaleString('en-IN')}*`;
+      const phone = (l?.phone || '').replace(/\D/g, '');
+      const url = phone ? `https://wa.me/${phone.length === 10 ? '91' + phone : phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, '_blank');
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
 
-    function copyTextToClipboard(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    // Google Sheet Cloud Sync
+    function openCloudModal() {
+      document.getElementById('gasUrlInput').value = cloud.url || '';
+      document.getElementById('autoSyncCheck').checked = cloud.autoSync !== false;
+      document.getElementById('cloudModal').classList.add('open');
+    }
+
+    function setSyncStatus(status) {
+      const dot = document.getElementById('syncDot');
+      dot.className = 'sync-dot ' + (status || '');
+    }
+
+    function saveCloudSettings(pushNow) {
+      cloud.url = document.getElementById('gasUrlInput').value.trim();
+      cloud.autoSync = document.getElementById('autoSyncCheck').checked;
+      localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
+      if (pushNow && cloud.url) pushToCloud(true);
+      else showToast('Cloud settings saved');
+    }
+
+    async function pushToCloud(notify = true) {
+      if (!cloud.url) return;
+      setSyncStatus('syncing');
       try {
-        document.execCommand('copy');
-        showToast(t('toastCopied'));
-      } catch (e) {
-        showToast('Copy failed. Please copy manually.', 'error');
+        await fetch(cloud.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ action: 'save', payload: state })
+        });
+        setSyncStatus('ok');
+        if (notify) showToast('Synced to Google Sheet!');
+      } catch (err) {
+        setSyncStatus('err');
+        if (notify) alert('Sync failed: ' + err.message);
       }
-      document.body.removeChild(ta);
     }
 
-    let toastTimer = null;
-    function showToast(msg, type = 'normal') {
-      const box = document.getElementById('toast-box');
-      document.getElementById('toast-text').textContent = msg;
-      box.className = 'toast show' + (type === 'error' ? ' error' : '');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 4000);
-    }
-
-    function hideToast() {
-      document.getElementById('toast-box').classList.remove('show');
-    }
-
-    // =========================================================================
-    // 12. APP STARTUP
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      updateHeaderEnvironmentButtons();
-      renderAll();
-
-      // Automatically pull latest data from Google Sheet on startup if Auto-Sync is ON
-      if (appState.cloudAutoSync && appState.cloudWebAppUrl) {
-        pullFromGoogleSheet(false);
+    async function pullFromCloud(notify = true) {
+      if (!cloud.url) {
+        if (notify) alert('Please enter Web App URL first.');
+        return;
       }
+      setSyncStatus('syncing');
+      try {
+        const res = await fetch(cloud.url + '?action=load&t=' + Date.now());
+        const data = await res.json();
+        if (data && data.payload && Array.isArray(data.payload.loans)) {
+          state = data.payload;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          setSyncStatus('ok');
+          if (notify) showToast('Loaded latest data from Google Sheet!');
+        } else {
+          setSyncStatus('ok');
+          if (notify) showToast('Sheet is empty or up to date.');
+        }
+      } catch (err) {
+        setSyncStatus('err');
+        if (notify) alert('Could not load from sheet. Ensure Web App access is set to "Anyone".');
+      }
+    }
 
-      setTimeout(checkScheduledAutoBackup, 1500);
-    });
+    function copyAppsScript() {
+      const code = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DebtClear_JSON') || ss.insertSheet('DebtClear_JSON');
+  var raw = sheet.getRange('A1').getValue();
+  var out = raw ? raw : JSON.stringify({ status: 'empty' });
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var jsonSheet = ss.getSheetByName('DebtClear_JSON') || ss.insertSheet('DebtClear_JSON');
+  var body = JSON.parse(e.postData.contents);
+  jsonSheet.getRange('A1').setValue(JSON.stringify({ status: 'ok', updatedAt: new Date(), payload: body.payload }));
+
+  var listSheet = ss.getSheetByName('Loans_List') || ss.insertSheet('Loans_List');
+  listSheet.clear();
+  listSheet.appendRow(['ID', 'Lender Name', 'Category', 'Original', 'Remaining', 'Rate %', 'Type', 'Due Day', 'Frozen', 'Notes']);
+  (body.payload.loans || []).forEach(function(l) {
+    listSheet.appendRow([l.id, l.name, l.category, l.orig, l.rem, l.rate, l.rateType, l.dueDay, l.frozen ? 'Yes' : 'No', l.notes]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+}`;
+      navigator.clipboard.writeText(code).then(() => showToast('Google Apps Script copied!'));
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `DebtClear_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.loans)) {
+            state = parsed;
+            saveState();
+            showToast('Backup restored!');
+          }
+        } catch (err) {
+          alert('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderLoans();
+      renderHistory();
+      if (!document.getElementById('view-planner').classList.contains('hidden')) {
+        renderPlanner();
+      }
+    }
+
+    renderAll();
+    if (cloud.url && cloud.autoSync) {
+      pullFromCloud(false);
+    }
   </script>
-
-</body></html>
+</body>
+</html>
