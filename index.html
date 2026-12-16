@@ -274,6 +274,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
+      align-items: center;
     }
     .input, .select {
       border: 1px solid var(--border);
@@ -285,7 +286,26 @@
       outline: none;
     }
     .input:focus, .select:focus { border-color: var(--primary); }
-    .filter-bar .input { flex: 1; min-width: 200px; }
+    .filter-bar .input { flex: 1; min-width: 190px; }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .loan-list {
       display: grid;
@@ -310,6 +330,30 @@
     .loan-card.closed {
       opacity: 0.72;
       background: var(--surface-alt);
+    }
+    .group-card {
+      background: var(--surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .tranche-list {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      gap: 10px;
+    }
+    .tranche-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .tranche-item.overdue-tranche {
+      border-color: #fca5a5;
+      background: #fff5f5;
     }
     .loan-top {
       display: flex;
@@ -343,6 +387,7 @@
     .pill-closed { background: var(--primary-soft); border-color: #99f6e4; color: #115e59; }
     .pill-overdue { background: var(--danger); border-color: var(--danger); color: #fff; }
     .pill-duesoon { background: var(--warning-soft); border-color: #f59e0b; color: #92400e; }
+    .pill-arrears { background: #7f1d1d; border-color: #7f1d1d; color: #fff; }
 
     .loan-metrics {
       display: grid;
@@ -441,6 +486,14 @@
       box-shadow: var(--shadow);
     }
 
+    .reg-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) { .reg-summary-grid { grid-template-columns: 1fr; } }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -507,7 +560,7 @@
       <div class="brand">
         <div class="logo">₹</div>
         <div>
-          <h1>DebtClear <span class="badge-pwa">PWA App</span></h1>
+          <h1>DebtClear <span class="badge-pwa">PWA Pro</span></h1>
           <p id="subTitle">Private &amp; Market Loan Manager</p>
         </div>
       </div>
@@ -531,7 +584,7 @@
 
     <div id="overdueBanner" class="overdue-banner">
       <div class="overdue-title">
-        <span id="overdueBannerTitle">⚠️ Overdue / Due Payments Alert</span>
+        <span id="overdueBannerTitle">⚠️ Overdue / Pending Interest Alert</span>
         <span id="overdueBannerTotal" style="font-size:12.5px;"></span>
       </div>
       <div id="overdueChips" class="overdue-chips"></div>
@@ -549,9 +602,9 @@
         <div class="kpi-sub" id="kpiPaidPct">0% principal paid off</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label" data-i18n="kpiInt">Monthly Interest Burden</div>
+        <div class="kpi-label" data-i18n="kpiInt">Monthly Interest + Arrears</div>
         <div class="kpi-val text-warning" id="kpiIntVal">₹0</div>
-        <div class="kpi-sub" data-i18n="kpiIntSub">Excludes frozen &amp; closed loans</div>
+        <div class="kpi-sub" id="kpiIntSub">Pending Arrears: ₹0</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpiPaid">Total Paid Till Date</div>
@@ -562,16 +615,21 @@
 
     <div class="tabs">
       <button class="tab-btn active" id="tab-loans" onclick="switchTab('loans')" data-i18n="tabLoans">Loans &amp; Ledger</button>
+      <button class="tab-btn" id="tab-register" onclick="switchTab('register')" data-i18n="tabRegister">Monthly Register (Paid / Unpaid)</button>
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')" data-i18n="tabHistory">Payment History &amp; Receipts</button>
       <button class="tab-btn" id="tab-planner" onclick="switchTab('planner')" data-i18n="tabPlanner">Payoff Simulator</button>
     </div>
 
+    <!-- Tab 1: Loans -->
     <div id="view-loans">
       <div class="filter-bar">
         <input class="input" id="searchInput" placeholder="Search lender name, category, or notes..." oninput="renderLoans()" />
+        <label class="toggle-pill active" id="groupTogglePill" onclick="toggleGroupByLender()">
+          <span>👥 Group by Lender</span>
+        </label>
         <select class="select" id="statusFilter" onchange="renderLoans()">
           <option value="all">All Loans</option>
-          <option value="overdue">Overdue / Due Soon</option>
+          <option value="overdue">Overdue / Pending Arrears</option>
           <option value="active">Active Only</option>
           <option value="frozen">Interest Frozen</option>
           <option value="closed">Closed / Paid Off</option>
@@ -586,18 +644,57 @@
       <div class="loan-list" id="loanList"></div>
     </div>
 
+    <!-- Tab 2: Monthly Register (Kisko Diya, Kisko Nahi) -->
+    <div id="view-register" class="hidden">
+      <div class="card-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h3 style="margin:0; font-size:16px;">📅 Month-Wise Interest Register (Kisko Diya, Kisko Nahi)</h3>
+            <small style="color:var(--muted);">Select any month to see paid vs pending lenders and record payment in 1 click.</small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="month" class="input" id="registerMonthInput" onchange="renderRegister()" />
+            <select class="select" id="registerFilter" onchange="renderRegister()">
+              <option value="all">All Parties</option>
+              <option value="unpaid">Unpaid / Pending Only</option>
+              <option value="paid">Paid Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="reg-summary-grid" id="regSummaryGrid"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lender / Tranche</th>
+                <th>Principal</th>
+                <th>Monthly Interest</th>
+                <th>Status for Selected Month</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="registerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Payment History -->
     <div id="view-history" class="hidden">
       <div class="card-box">
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date</th>
+                <th>Date &amp; For Month</th>
                 <th>Lender</th>
                 <th>Total Paid</th>
                 <th>Interest / Principal</th>
                 <th>Mode / Note</th>
-                <th>Receipt</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="historyBody"></tbody>
@@ -606,6 +703,7 @@
       </div>
     </div>
 
+    <!-- Tab 4: Payoff Simulator -->
     <div id="view-planner" class="hidden">
       <div class="card-box">
         <div class="form-row">
@@ -657,7 +755,7 @@
         <input type="hidden" id="editLoanId" />
         <div class="form-group">
           <label>Lender / Party Name *</label>
-          <input class="input" id="loanName" required placeholder="e.g. Sharma Ji Financier" />
+          <input class="input" id="loanName" required placeholder="e.g. Sandhya Devi" />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -700,17 +798,23 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Start Date</label>
-            <input type="date" class="input" id="loanStartDate" />
+            <label>Interest Tracking Start Month</label>
+            <input type="month" class="input" id="loanStartMonth" />
           </div>
+          <div class="form-group">
+            <label>Prior Unpaid Months (Manual Adjustment)</label>
+            <input type="number" class="input" id="loanPriorArrearsMonths" min="0" max="36" value="0" />
+          </div>
+        </div>
+        <div class="form-row">
           <div class="form-group">
             <label>Phone / WhatsApp (Optional)</label>
             <input class="input" id="loanPhone" placeholder="e.g. 9876543210" />
           </div>
-        </div>
-        <div class="form-group">
-          <label>Notes / Terms</label>
-          <input class="input" id="loanNotes" placeholder="e.g. Monthly interest via UPI" />
+          <div class="form-group">
+            <label>Notes / Terms</label>
+            <input class="input" id="loanNotes" placeholder="e.g. 2nd tranche / UPI" />
+          </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
           <button type="button" class="btn" onclick="closeModal('loanModal')">Cancel</button>
@@ -720,14 +824,15 @@
     </div>
   </div>
 
-  <!-- Record Payment Modal -->
+  <!-- Record / Edit Payment Modal -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Record Payment</h3>
+        <h3 id="payModalTitle">Record Payment</h3>
         <button class="btn btn-sm" onclick="closeModal('payModal')">✕</button>
       </div>
       <form onsubmit="savePayment(event)">
+        <input type="hidden" id="editPayId" />
         <input type="hidden" id="payLoanId" />
         <div class="form-group">
           <label>Lender</label>
@@ -735,17 +840,12 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Payment Date *</label>
+            <label>Actual Payment Date *</label>
             <input type="date" class="input" id="payDate" required />
           </div>
           <div class="form-group">
-            <label>Payment Mode</label>
-            <select class="select" id="payMode">
-              <option value="UPI / Online">UPI / Online</option>
-              <option value="Cash">Cash</option>
-              <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
-              <option value="Cheque">Cheque</option>
-            </select>
+            <label>Interest For Which Month? *</label>
+            <input type="month" class="input" id="payForMonth" required />
           </div>
         </div>
         <div class="form-row">
@@ -758,13 +858,24 @@
             <input type="number" class="input" id="payPrin" min="0" value="0" oninput="updatePayTotal()" />
           </div>
         </div>
-        <div class="form-group">
-          <label>Total Amount Paid (₹)</label>
-          <input type="number" class="input" id="payTotal" readonly style="background:var(--primary-soft); font-weight:800; color:var(--primary);" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Payment Mode</label>
+            <select class="select" id="payMode">
+              <option value="UPI / Online">UPI / Online</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Total Amount Paid (₹)</label>
+            <input type="number" class="input" id="payTotal" readonly style="background:var(--primary-soft); font-weight:800; color:var(--primary);" />
+          </div>
         </div>
         <div class="form-group">
           <label>Remark / Reference</label>
-          <input class="input" id="payNote" placeholder="e.g. Monthly interest + principal part payment" />
+          <input class="input" id="payNote" placeholder="e.g. Paid 2 months pending interest" />
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
           <button type="button" class="btn" onclick="closeModal('payModal')">Cancel</button>
@@ -784,7 +895,7 @@
       <div class="form-group">
         <label>Google Apps Script Web App URL</label>
         <input class="input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <small style="color:var(--muted); display:block; margin-top:4px;">Paste your Web App URL and click either <b>Save &amp; Push</b> or <b>Pull / Load from Sheet</b> directly.</small>
+        <small style="color:var(--muted); display:block; margin-top:4px;">Safe Sync Guard is ON: app will warn before overwriting if Google Sheet has more loans than this device.</small>
       </div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px;">
         <input type="checkbox" id="autoSyncCheck" style="width:16px; height:16px;" />
@@ -847,9 +958,9 @@
     const DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzp34-sAsCiguJEGwTYVQHlCCUZkbpw2MTfiDc-crQ_KqT6z9D0yirkpcfXnXvxwvIemg/exec';
 
     const DEFAULT_DATA = {
+      isDemo: true,
       loans: [
-        { id: 'L1', name: 'Ramesh Ji Financier', category: 'Private Market Loan', orig: 300000, rem: 250000, rate: 3.5, rateType: 'monthly', dueDay: 5, startDate: '2026-08-05', phone: '', notes: 'High interest market loan — target principal first', frozen: false },
-        { id: 'L2', name: 'Agarwal Traders (Hand Loan)', category: 'Business Hand Loan', orig: 150000, rem: 120000, rate: 2.0, rateType: 'monthly', dueDay: 10, startDate: '2026-09-10', phone: '', notes: 'Monthly interest paid via UPI', frozen: false }
+        { id: 'L1', name: 'Ramesh Ji Financier', category: 'Private Market Loan', orig: 300000, rem: 250000, rate: 3.5, rateType: 'monthly', dueDay: 5, startMonth: '2026-12', priorArrearsMonths: 0, phone: '', notes: 'Sample loan', frozen: false }
       ],
       payments: []
     };
@@ -857,6 +968,12 @@
     let state = loadState();
     let cloud = loadCloud();
     let currentLang = 'en';
+    let groupByLender = true;
+
+    function getCurrentYM() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
 
     function loadState() {
       try {
@@ -882,6 +999,7 @@
     }
 
     function saveState(skipCloud = false) {
+      state.isDemo = false;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       if (!skipCloud && cloud.url && cloud.autoSync) {
@@ -901,17 +1019,80 @@
       return loan.rateType === 'yearly' ? (rem * (r / 100)) / 12 : rem * (r / 100);
     }
 
+    function getMonthsBetween(startYM, endYM) {
+      if (!startYM || !endYM || startYM > endYM) return [];
+      const [sy, sm] = startYM.split('-').map(Number);
+      const [ey, em] = endYM.split('-').map(Number);
+      const list = [];
+      let y = sy, m = sm;
+      while (y < ey || (y === ey && m <= em)) {
+        list.push(`${y}-${String(m).padStart(2, '0')}`);
+        m++;
+        if (m > 12) { m = 1; y++; }
+      }
+      return list;
+    }
+
+    function getLoanInterestStatusForMonth(loan, ym) {
+      const mInt = getMonthlyInterest(loan);
+      if (Number(loan.rem) <= 0) return { paid: true, paidAmt: 0, dueAmt: 0, label: 'Closed' };
+      if (loan.frozen || mInt <= 0) return { paid: true, paidAmt: 0, dueAmt: 0, label: 'Frozen' };
+
+      const pays = (state.payments || []).filter(p => {
+        const targetM = p.forMonth || (p.date ? p.date.slice(0, 7) : '');
+        return p.loanId === loan.id && targetM === ym;
+      });
+      const paidInt = pays.reduce((s, p) => s + (Number(p.interest) || 0), 0);
+      const dueAmt = Math.max(0, Math.round(mInt - paidInt));
+      return {
+        paid: dueAmt <= 0,
+        paidAmt: paidInt,
+        dueAmt,
+        lastPayDate: pays.length ? pays[pays.length - 1].date : ''
+      };
+    }
+
+    function getArrearsInfo(loan) {
+      if (loan.frozen || Number(loan.rem) <= 0) return { unpaidMonths: [], pendingAmount: 0 };
+      const curYM = getCurrentYM();
+      const startYM = loan.startMonth || (loan.startDate ? loan.startDate.slice(0, 7) : curYM);
+      const months = getMonthsBetween(startYM, curYM);
+      const mInt = getMonthlyInterest(loan);
+
+      const unpaidList = [];
+      let pendingAmt = (Number(loan.priorArrearsMonths) || 0) * mInt;
+      for (let i = 0; i < (Number(loan.priorArrearsMonths) || 0); i++) {
+        unpaidList.push('Prior Month');
+      }
+
+      months.forEach(ym => {
+        const st = getLoanInterestStatusForMonth(loan, ym);
+        // Only count current month as arrears if its due day has passed
+        if (ym === curYM) {
+          const today = new Date();
+          const dueDay = Math.min(31, Math.max(1, Number(loan.dueDay) || 5));
+          if (today.getDate() <= dueDay) return;
+        }
+        if (!st.paid && st.dueAmt > 0) {
+          unpaidList.push(ym);
+          pendingAmt += st.dueAmt;
+        }
+      });
+
+      return { unpaidMonths: unpaidList, pendingAmount: Math.round(pendingAmt) };
+    }
+
     function getDueStatus(loan) {
       if (Number(loan.rem) <= 0) return { status: 'closed', diffDays: 999 };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
+      const curYM = getCurrentYM();
       const dueDay = Math.min(31, Math.max(1, Number(loan.dueDay) || 5));
       const maxDayInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
       const thisMonthDue = new Date(today.getFullYear(), today.getMonth(), Math.min(dueDay, maxDayInMonth));
 
-      const ym = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
-      const paidThisMonth = (state.payments || []).some(p => p.loanId === loan.id && (p.date || '').startsWith(ym));
-      if (paidThisMonth) {
+      const thisMonthSt = getLoanInterestStatusForMonth(loan, curYM);
+      if (thisMonthSt.paid) {
         const nextDue = new Date(today.getFullYear(), today.getMonth() + 1, Math.min(dueDay, 28));
         const daysLeft = Math.round((nextDue - today) / 86400000);
         return { status: 'paid_month', diffDays: daysLeft };
@@ -935,24 +1116,32 @@
       currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
       const dict = {
-        en: { sub: 'Private & Market Loan Manager', add: 'Add Loan', cloud: 'Cloud & Backup', t1: 'Loans & Ledger', t2: 'Payment History & Receipts', t3: 'Payoff Simulator' },
-        hi: { sub: 'निजी और बाजार कर्ज हिसाब मैनेजर', add: 'नया कर्ज जोड़ें', cloud: 'क्लाउड बैकअप', t1: 'कर्ज सूची', t2: 'भुगतान रसीदें', t3: 'कर्ज मुक्ति प्लानर' },
-        hg: { sub: 'Private & Market Byaj Hisab Manager', add: 'Naya Loan Jodein', cloud: 'Cloud & Sync', t1: 'Loans & Hisab', t2: 'Payment Receipts', t3: 'Payoff Simulator' }
+        en: { sub: 'Private & Market Loan Manager', add: 'Add Loan', cloud: 'Cloud & Backup', t1: 'Loans & Ledger', t2: 'Monthly Register (Paid / Unpaid)', t3: 'Payment History & Receipts', t4: 'Payoff Simulator' },
+        hi: { sub: 'निजी और बाजार कर्ज हिसाब मैनेजर', add: 'नया कर्ज जोड़ें', cloud: 'क्लाउड बैकअप', t1: 'कर्ज सूची', t2: 'मासिक रजिस्टर (दिया/बाकी)', t3: 'भुगतान रसीदें', t4: 'कर्ज मुक्ति प्लानर' },
+        hg: { sub: 'Private & Market Byaj Hisab Manager', add: 'Naya Loan Jodein', cloud: 'Cloud & Sync', t1: 'Loans & Hisab', t2: 'Monthly Register', t3: 'Payment Receipts', t4: 'Payoff Simulator' }
       }[lang];
       document.getElementById('subTitle').textContent = dict.sub;
       document.querySelector('[data-i18n="addLoan"]').textContent = dict.add;
       document.querySelector('[data-i18n="cloudBtn"]').textContent = dict.cloud;
       document.getElementById('tab-loans').textContent = dict.t1;
-      document.getElementById('tab-history').textContent = dict.t2;
-      document.getElementById('tab-planner').textContent = dict.t3;
+      document.getElementById('tab-register').textContent = dict.t2;
+      document.getElementById('tab-history').textContent = dict.t3;
+      document.getElementById('tab-planner').textContent = dict.t4;
     }
 
     function switchTab(tab) {
-      ['loans', 'history', 'planner'].forEach(t => {
+      ['loans', 'register', 'history', 'planner'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
       });
+      if (tab === 'register') renderRegister();
       if (tab === 'planner') renderPlanner();
+    }
+
+    function toggleGroupByLender() {
+      groupByLender = !groupByLender;
+      document.getElementById('groupTogglePill').classList.toggle('active', groupByLender);
+      renderLoans();
     }
 
     function renderKPIs() {
@@ -961,6 +1150,7 @@
       const totalOrig = loans.reduce((s, l) => s + (Number(l.orig) || 0), 0);
       const totalRem = activeLoans.reduce((s, l) => s + (Number(l.rem) || 0), 0);
       const monthlyInt = activeLoans.reduce((s, l) => s + getMonthlyInterest(l), 0);
+      const totalArrears = activeLoans.reduce((s, l) => s + getArrearsInfo(l).pendingAmount, 0);
       const totalPaid = (state.payments || []).reduce((s, p) => s + (Number(p.total) || 0), 0);
       const prinReduced = Math.max(0, totalOrig - totalRem);
       const pct = totalOrig > 0 ? Math.round((prinReduced / totalOrig) * 100) : 0;
@@ -970,25 +1160,29 @@
       document.getElementById('kpiRemVal').textContent = formatINR(totalRem);
       document.getElementById('kpiPaidPct').textContent = `${pct}% principal paid off`;
       document.getElementById('kpiIntVal').textContent = formatINR(monthlyInt);
+      document.getElementById('kpiIntSub').innerHTML = totalArrears > 0
+        ? `<span class="text-danger"><b>Pending Arrears: ${formatINR(totalArrears)}</b></span>`
+        : `Pending Arrears: ₹0`;
       document.getElementById('kpiPaidVal').textContent = formatINR(totalPaid);
       document.getElementById('kpiPrinReduced').textContent = `${formatINR(prinReduced)} principal reduced`;
 
       const alerts = activeLoans
-        .map(l => ({ loan: l, due: getDueStatus(l) }))
-        .filter(x => x.due.status === 'overdue' || x.due.status === 'due_today');
+        .map(l => ({ loan: l, due: getDueStatus(l), arr: getArrearsInfo(l) }))
+        .filter(x => x.due.status === 'overdue' || x.due.status === 'due_today' || x.arr.pendingAmount > 0);
 
       const banner = document.getElementById('overdueBanner');
       if (alerts.length > 0) {
         banner.classList.add('show');
-        const totalDueInt = alerts.reduce((s, x) => s + getMonthlyInterest(x.loan), 0);
-        document.getElementById('overdueBannerTitle').textContent = `⚠️ ${alerts.length} Loan(s) Overdue or Due Today`;
-        document.getElementById('overdueBannerTotal').textContent = `Monthly Interest Due: ${formatINR(totalDueInt)}`;
-        document.getElementById('overdueChips').innerHTML = alerts.map(x => {
-          const label = x.due.status === 'overdue' ? `${x.due.diffDays}d overdue` : 'Due Today';
+        const totalDueInt = alerts.reduce((s, x) => s + Math.max(getMonthlyInterest(x.loan), x.arr.pendingAmount), 0);
+        document.getElementById('overdueBannerTitle').textContent = `⚠️ ${alerts.length} Loan(s) Overdue or Pending Interest`;
+        document.getElementById('overdueBannerTotal').textContent = `Total Pending Interest: ${formatINR(totalDueInt)}`;
+        document.getElementById('overdueChips').innerHTML = alerts.slice(0, 8).map(x => {
+          const label = x.arr.unpaidMonths.length > 1
+            ? `${x.arr.unpaidMonths.length} mo pending (${formatINR(x.arr.pendingAmount)})`
+            : x.due.status === 'overdue' ? `${x.due.diffDays}d overdue` : 'Due Today';
           return `<div class="overdue-chip">
             <strong>${escapeHtml(x.loan.name)}</strong>
             <span class="pill pill-overdue">${label}</span>
-            <span>Int: <b>${formatINR(getMonthlyInterest(x.loan))}</b></span>
             <button class="btn btn-sm btn-primary" onclick="openPayModal('${x.loan.id}')">Pay</button>
           </div>`;
         }).join('');
@@ -1001,6 +1195,72 @@
       return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
+    function renderSingleLoanHTML(l, compact = false) {
+      const rem = Number(l.rem) || 0;
+      const orig = Math.max(rem, Number(l.orig) || 0);
+      const paidOff = Math.max(0, orig - rem);
+      const pct = orig > 0 ? Math.round((paidOff / orig) * 100) : 100;
+      const mInt = getMonthlyInterest(l);
+      const due = getDueStatus(l);
+      const arr = getArrearsInfo(l);
+
+      let dueBadge = `<span class="pill">Due: ${l.dueDay || 5}th</span>`;
+      if (rem <= 0) dueBadge = `<span class="pill pill-closed">✓ Closed</span>`;
+      else if (due.status === 'overdue') dueBadge = `<span class="pill pill-overdue">OVERDUE (${due.diffDays}d late)</span>`;
+      else if (due.status === 'due_today') dueBadge = `<span class="pill pill-overdue">Due Today (${l.dueDay}th)</span>`;
+      else if (due.status === 'due_soon') dueBadge = `<span class="pill pill-duesoon">Due in ${due.diffDays}d (${l.dueDay}th)</span>`;
+      else if (due.status === 'paid_month') dueBadge = `<span class="pill pill-closed">✓ Paid This Month</span>`;
+
+      const arrearsBadge = arr.pendingAmount > 0
+        ? `<span class="pill pill-arrears">Pending: ${arr.unpaidMonths.length} mo (${formatINR(arr.pendingAmount)})</span>`
+        : '';
+
+      const rateText = l.frozen
+        ? `<span class="pill pill-frozen">❄️ Interest Frozen</span>`
+        : `<span class="pill pill-rate">${l.rate}% / ${l.rateType === 'yearly' ? 'yr' : 'mo'}</span>`;
+
+      const cardClass = compact
+        ? `tranche-item ${(due.status === 'overdue' || due.status === 'due_today' || arr.pendingAmount > 0) ? 'overdue-tranche' : ''}`
+        : `loan-card ${rem <= 0 ? 'closed' : l.frozen ? 'frozen' : (due.status === 'overdue' || due.status === 'due_today' || arr.pendingAmount > 0) ? 'overdue-card' : ''}`;
+
+      return `
+        <div class="${cardClass}">
+          <div class="loan-top">
+            <div>
+              <div class="loan-title">${compact ? `Tranche — Due ${l.dueDay || 5}th` : escapeHtml(l.name)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="pill">${escapeHtml(l.category || 'Loan')}</span>
+                ${rateText}
+                ${dueBadge}
+                ${arrearsBadge}
+              </div>
+            </div>
+            <div style="font-size:12px; color:var(--muted);">Paid Off: <b>${formatINR(paidOff)}</b></div>
+          </div>
+
+          <div class="loan-metrics">
+            <div class="metric-item"><small>Original</small><strong>${formatINR(orig)}</strong></div>
+            <div class="metric-item"><small>Remaining</small><strong class="${rem > 0 ? 'text-danger' : 'text-primary'}">${formatINR(rem)}</strong></div>
+            <div class="metric-item"><small>Monthly Interest</small><strong class="text-warning">${formatINR(mInt)}</strong></div>
+          </div>
+
+          ${!compact ? `
+            <div class="progress-wrap">
+              <div class="progress-head"><span>Principal Paid Off: ${pct}%</span><span>${l.notes ? escapeHtml(l.notes) : ''}</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          ` : (l.notes ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Note: ${escapeHtml(l.notes)}</div>` : '')}
+
+          <div class="loan-actions">
+            ${rem > 0 ? `<button class="btn btn-sm btn-primary" onclick="openPayModal('${l.id}')">₹ Record Payment</button>` : ''}
+            ${rem > 0 ? `<button class="btn btn-sm" onclick="toggleFreeze('${l.id}')">${l.frozen ? '🔥 Unfreeze' : '❄️ Freeze'}</button>` : ''}
+            <button class="btn btn-sm" onclick="openLoanModal('${l.id}')">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteLoan('${l.id}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderLoans() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase();
       const status = document.getElementById('statusFilter').value;
@@ -1010,7 +1270,8 @@
         const text = `${l.name} ${l.category} ${l.notes}`.toLowerCase();
         if (q && !text.includes(q)) return false;
         const due = getDueStatus(l);
-        if (status === 'overdue') return Number(l.rem) > 0 && (due.status === 'overdue' || due.status === 'due_today' || due.status === 'due_soon');
+        const arr = getArrearsInfo(l);
+        if (status === 'overdue') return Number(l.rem) > 0 && (due.status === 'overdue' || due.status === 'due_today' || due.status === 'due_soon' || arr.pendingAmount > 0);
         if (status === 'active') return Number(l.rem) > 0 && !l.frozen;
         if (status === 'frozen') return Number(l.rem) > 0 && l.frozen;
         if (status === 'closed') return Number(l.rem) <= 0;
@@ -1034,61 +1295,115 @@
         return;
       }
 
-      container.innerHTML = list.map(l => {
-        const rem = Number(l.rem) || 0;
-        const orig = Math.max(rem, Number(l.orig) || 0);
-        const paidOff = Math.max(0, orig - rem);
-        const pct = orig > 0 ? Math.round((paidOff / orig) * 100) : 100;
-        const mInt = getMonthlyInterest(l);
-        const due = getDueStatus(l);
+      if (!groupByLender) {
+        container.innerHTML = list.map(l => renderSingleLoanHTML(l, false)).join('');
+        return;
+      }
 
-        let dueBadge = `<span class="pill">Due: ${l.dueDay || 5}th</span>`;
-        if (rem <= 0) dueBadge = `<span class="pill pill-closed">✓ Closed</span>`;
-        else if (due.status === 'overdue') dueBadge = `<span class="pill pill-overdue">OVERDUE (${due.diffDays} days late)</span>`;
-        else if (due.status === 'due_today') dueBadge = `<span class="pill pill-overdue">Due Today (${l.dueDay}th)</span>`;
-        else if (due.status === 'due_soon') dueBadge = `<span class="pill pill-duesoon">Due in ${due.diffDays} days (${l.dueDay}th)</span>`;
-        else if (due.status === 'paid_month') dueBadge = `<span class="pill pill-closed">✓ Paid This Month</span>`;
+      // Group by normalized lender name
+      const groups = new Map();
+      list.forEach(l => {
+        const key = (l.name || '').trim().toLowerCase();
+        if (!groups.has(key)) groups.set(key, { displayName: l.name.trim(), items: [] });
+        groups.get(key).items.push(l);
+      });
 
-        const rateText = l.frozen
-          ? `<span class="pill pill-frozen">❄️ Interest Frozen</span>`
-          : `<span class="pill pill-rate">${l.rate}% / ${l.rateType === 'yearly' ? 'yr' : 'mo'}</span>`;
+      const htmlParts = [];
+      groups.forEach(g => {
+        if (g.items.length === 1) {
+          htmlParts.push(renderSingleLoanHTML(g.items[0], false));
+        } else {
+          const sumOrig = g.items.reduce((s, x) => s + (Number(x.orig) || 0), 0);
+          const sumRem = g.items.reduce((s, x) => s + (Number(x.rem) || 0), 0);
+          const sumInt = g.items.reduce((s, x) => s + getMonthlyInterest(x), 0);
+          const sumArr = g.items.reduce((s, x) => s + getArrearsInfo(x).pendingAmount, 0);
 
-        const cardClass = rem <= 0 ? 'closed' : l.frozen ? 'frozen' : (due.status === 'overdue' || due.status === 'due_today') ? 'overdue-card' : '';
-
-        return `
-          <div class="loan-card ${cardClass}">
-            <div class="loan-top">
-              <div>
-                <div class="loan-title">${escapeHtml(l.name)}</div>
-                <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  <span class="pill">${escapeHtml(l.category || 'Loan')}</span>
-                  ${rateText}
-                  ${dueBadge}
+          htmlParts.push(`
+            <div class="group-card">
+              <div class="loan-top">
+                <div>
+                  <div class="loan-title">
+                    👥 ${escapeHtml(g.displayName)}
+                    <span class="pill" style="background:var(--primary-soft); color:var(--primary); border-color:#99f6e4;">${g.items.length} Entries Combined</span>
+                    ${sumArr > 0 ? `<span class="pill pill-arrears">Pending Arrears: ${formatINR(sumArr)}</span>` : ''}
+                  </div>
                 </div>
               </div>
-              <div style="font-size:12px; color:var(--muted);">Paid Off: <b>${formatINR(paidOff)}</b></div>
+              <div class="loan-metrics">
+                <div class="metric-item"><small>Combined Original</small><strong>${formatINR(sumOrig)}</strong></div>
+                <div class="metric-item"><small>Combined Remaining</small><strong class="text-danger">${formatINR(sumRem)}</strong></div>
+                <div class="metric-item"><small>Combined Monthly Int.</small><strong class="text-warning">${formatINR(sumInt)}</strong></div>
+              </div>
+              <div class="tranche-list">
+                ${g.items.map(item => renderSingleLoanHTML(item, true)).join('')}
+              </div>
             </div>
+          `);
+        }
+      });
 
-            <div class="loan-metrics">
-              <div class="metric-item"><small>Original</small><strong>${formatINR(orig)}</strong></div>
-              <div class="metric-item"><small>Remaining</small><strong class="${rem > 0 ? 'text-danger' : 'text-primary'}">${formatINR(rem)}</strong></div>
-              <div class="metric-item"><small>Monthly Interest</small><strong class="text-warning">${formatINR(mInt)}</strong></div>
-            </div>
+      container.innerHTML = htmlParts.join('');
+    }
 
-            <div class="progress-wrap">
-              <div class="progress-head"><span>Principal Paid Off: ${pct}%</span><span>${l.notes ? escapeHtml(l.notes) : ''}</span></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-            </div>
+    function renderRegister() {
+      const monthInput = document.getElementById('registerMonthInput');
+      if (!monthInput.value) monthInput.value = getCurrentYM();
+      const ym = monthInput.value;
+      const filter = document.getElementById('registerFilter').value;
 
-            <div class="loan-actions">
-              ${rem > 0 ? `<button class="btn btn-sm btn-primary" onclick="openPayModal('${l.id}')">₹ Record Payment</button>` : ''}
-              ${rem > 0 ? `<button class="btn btn-sm" onclick="toggleFreeze('${l.id}')">${l.frozen ? '🔥 Unfreeze Interest' : '❄️ Freeze Interest'}</button>` : ''}
-              <button class="btn btn-sm" onclick="openLoanModal('${l.id}')">Edit</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteLoan('${l.id}')">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const activeLoans = (state.loans || []).filter(l => Number(l.rem) > 0);
+      let totalExpected = 0;
+      let totalCollected = 0;
+      let unpaidCount = 0;
+
+      const rows = [];
+      activeLoans.forEach(l => {
+        const mInt = getMonthlyInterest(l);
+        const st = getLoanInterestStatusForMonth(l, ym);
+        totalExpected += mInt;
+        totalCollected += st.paidAmt;
+        if (!st.paid && !l.frozen) unpaidCount++;
+
+        if (filter === 'unpaid' && (st.paid || l.frozen)) return;
+        if (filter === 'paid' && !st.paid) return;
+
+        let badge = '';
+        if (l.frozen) badge = `<span class="pill pill-frozen">❄️ Frozen (₹0)</span>`;
+        else if (st.paid) badge = `<span class="pill pill-closed">✓ Paid ${formatINR(st.paidAmt)} ${st.lastPayDate ? '(' + st.lastPayDate + ')' : ''}</span>`;
+        else if (st.paidAmt > 0) badge = `<span class="pill pill-duesoon">Partial: Paid ${formatINR(st.paidAmt)} / Due ${formatINR(st.dueAmt)}</span>`;
+        else badge = `<span class="pill pill-overdue">✗ Unpaid — Due ${formatINR(mInt)} (Due: ${l.dueDay || 5}th)</span>`;
+
+        rows.push(`
+          <tr>
+            <td><b>${escapeHtml(l.name)}</b><br/><small style="color:var(--muted);">${escapeHtml(l.category)} • ${l.rate}%</small></td>
+            <td>${formatINR(l.rem)}</td>
+            <td class="text-warning"><b>${formatINR(mInt)}</b></td>
+            <td>${badge}</td>
+            <td>
+              ${(!st.paid && !l.frozen)
+                ? `<button class="btn btn-sm btn-primary" onclick="openPayModal('${l.id}', ${st.dueAmt}, 0, '${ym}')">₹ Pay for ${ym}</button>`
+                : `<button class="btn btn-sm" onclick="openPayModal('${l.id}', 0, 0, '${ym}')">+ Add</button>`}
+            </td>
+          </tr>
+        `);
+      });
+
+      const totalPending = Math.max(0, Math.round(totalExpected - totalCollected));
+      document.getElementById('regSummaryGrid').innerHTML = `
+        <div class="metric-item" style="background:var(--surface-alt); padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <small>Total Interest for ${ym}</small><strong>${formatINR(totalExpected)}</strong>
+        </div>
+        <div class="metric-item" style="background:var(--primary-soft); padding:10px; border-radius:10px; border:1px solid #99f6e4;">
+          <small>Paid for ${ym}</small><strong class="text-primary">${formatINR(totalCollected)}</strong>
+        </div>
+        <div class="metric-item" style="background:var(--danger-soft); padding:10px; border-radius:10px; border:1px solid #fecaca;">
+          <small>Remaining Unpaid (${unpaidCount} entries)</small><strong class="text-danger">${formatINR(totalPending)}</strong>
+        </div>
+      `;
+
+      document.getElementById('registerBody').innerHTML = rows.length
+        ? rows.join('')
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No entries match this filter for ${ym}.</td></tr>`;
     }
 
     function renderHistory() {
@@ -1100,12 +1415,16 @@
       }
       tbody.innerHTML = payments.map(p => `
         <tr>
-          <td>${escapeHtml(p.date)}</td>
+          <td><b>${escapeHtml(p.date)}</b><br/><small style="color:var(--muted);">For: ${escapeHtml(p.forMonth || (p.date || '').slice(0, 7))}</small></td>
           <td><b>${escapeHtml(p.loanName)}</b></td>
           <td><b class="text-primary">${formatINR(p.total)}</b></td>
           <td>Int: ${formatINR(p.interest)} | Prin: <b>${formatINR(p.principal)}</b></td>
           <td>${escapeHtml(p.mode)} ${p.note ? '— ' + escapeHtml(p.note) : ''}</td>
-          <td><button class="btn btn-sm" onclick="shareWhatsApp('${p.id}')">WhatsApp Receipt</button></td>
+          <td style="display:flex; flex-wrap:wrap; gap:5px;">
+            <button class="btn btn-sm" onclick="shareWhatsApp('${p.id}')">WhatsApp</button>
+            <button class="btn btn-sm" onclick="editPayment('${p.id}')">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deletePayment('${p.id}')">Del</button>
+          </td>
         </tr>
       `).join('');
     }
@@ -1240,7 +1559,8 @@
         document.getElementById('loanRem').value = l.rem;
         document.getElementById('loanRate').value = l.rate;
         document.getElementById('loanDueDay').value = l.dueDay || 5;
-        document.getElementById('loanStartDate').value = l.startDate || '';
+        document.getElementById('loanStartMonth').value = l.startMonth || (l.startDate ? l.startDate.slice(0, 7) : getCurrentYM());
+        document.getElementById('loanPriorArrearsMonths').value = l.priorArrearsMonths || 0;
         document.getElementById('loanPhone').value = l.phone || '';
         document.getElementById('loanNotes').value = l.notes || '';
       } else {
@@ -1250,7 +1570,8 @@
         document.getElementById('loanRem').value = '';
         document.getElementById('loanRate').value = '2';
         document.getElementById('loanDueDay').value = '5';
-        document.getElementById('loanStartDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('loanStartMonth').value = getCurrentYM();
+        document.getElementById('loanPriorArrearsMonths').value = '0';
         document.getElementById('loanPhone').value = '';
         document.getElementById('loanNotes').value = '';
       }
@@ -1260,6 +1581,7 @@
     function saveLoan(e) {
       e.preventDefault();
       const id = document.getElementById('editLoanId').value;
+      const existing = id ? state.loans.find(x => x.id === id) : null;
       const item = {
         id: id || 'L' + Date.now(),
         name: document.getElementById('loanName').value.trim(),
@@ -1269,10 +1591,11 @@
         rem: Number(document.getElementById('loanRem').value) || 0,
         rate: Number(document.getElementById('loanRate').value) || 0,
         dueDay: Number(document.getElementById('loanDueDay').value) || 5,
-        startDate: document.getElementById('loanStartDate').value,
+        startMonth: document.getElementById('loanStartMonth').value || getCurrentYM(),
+        priorArrearsMonths: Number(document.getElementById('loanPriorArrearsMonths').value) || 0,
         phone: document.getElementById('loanPhone').value.trim(),
         notes: document.getElementById('loanNotes').value.trim(),
-        frozen: id ? !!(state.loans.find(x => x.id === id)?.frozen) : false
+        frozen: existing ? !!existing.frozen : false
       };
       if (id) {
         const idx = state.loans.findIndex(x => x.id === id);
@@ -1300,17 +1623,50 @@
       showToast('Loan deleted');
     }
 
-    function openPayModal(loanId, preInt = null, prePrin = 0) {
+    function openPayModal(loanId, preInt = null, prePrin = 0, forMonth = null) {
       const l = state.loans.find(x => x.id === loanId);
       if (!l) return;
+      document.getElementById('payModalTitle').textContent = 'Record Payment';
+      document.getElementById('editPayId').value = '';
       document.getElementById('payLoanId').value = l.id;
       document.getElementById('payLoanName').value = l.name;
       document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('payForMonth').value = forMonth || getCurrentYM();
       document.getElementById('payInt').value = preInt !== null ? preInt : Math.round(getMonthlyInterest(l));
       document.getElementById('payPrin').value = prePrin;
       document.getElementById('payNote').value = '';
       updatePayTotal();
       document.getElementById('payModal').classList.add('open');
+    }
+
+    function editPayment(payId) {
+      const p = state.payments.find(x => x.id === payId);
+      if (!p) return;
+      document.getElementById('payModalTitle').textContent = 'Edit Payment';
+      document.getElementById('editPayId').value = p.id;
+      document.getElementById('payLoanId').value = p.loanId;
+      document.getElementById('payLoanName').value = p.loanName;
+      document.getElementById('payDate').value = p.date;
+      document.getElementById('payForMonth').value = p.forMonth || (p.date ? p.date.slice(0, 7) : getCurrentYM());
+      document.getElementById('payInt').value = p.interest;
+      document.getElementById('payPrin').value = p.principal;
+      document.getElementById('payMode').value = p.mode || 'UPI / Online';
+      document.getElementById('payNote').value = p.note || '';
+      updatePayTotal();
+      document.getElementById('payModal').classList.add('open');
+    }
+
+    function deletePayment(payId) {
+      const p = state.payments.find(x => x.id === payId);
+      if (!p) return;
+      if (!confirm('Delete this payment and restore principal balance?')) return;
+      const l = state.loans.find(x => x.id === p.loanId);
+      if (l) {
+        l.rem = (Number(l.rem) || 0) + (Number(p.principal) || 0);
+      }
+      state.payments = state.payments.filter(x => x.id !== payId);
+      saveState();
+      showToast('Payment deleted & principal restored');
     }
 
     function updatePayTotal() {
@@ -1321,9 +1677,11 @@
 
     function savePayment(e) {
       e.preventDefault();
+      const editPayId = document.getElementById('editPayId').value;
       const loanId = document.getElementById('payLoanId').value;
       const l = state.loans.find(x => x.id === loanId);
       if (!l) return;
+
       const interest = Number(document.getElementById('payInt').value) || 0;
       const principal = Number(document.getElementById('payPrin').value) || 0;
       const total = interest + principal;
@@ -1331,22 +1689,43 @@
         alert('Enter an amount greater than 0');
         return;
       }
-      l.rem = Math.max(0, (Number(l.rem) || 0) - principal);
-      state.payments.push({
-        id: 'P' + Date.now(),
-        loanId: l.id,
-        loanName: l.name,
-        date: document.getElementById('payDate').value,
-        mode: document.getElementById('payMode').value,
-        interest,
-        principal,
-        total,
-        remAfter: l.rem,
-        note: document.getElementById('payNote').value.trim()
-      });
+
+      if (editPayId) {
+        const oldPay = state.payments.find(x => x.id === editPayId);
+        if (oldPay) {
+          l.rem = (Number(l.rem) || 0) + (Number(oldPay.principal) || 0);
+          l.rem = Math.max(0, l.rem - principal);
+          Object.assign(oldPay, {
+            date: document.getElementById('payDate').value,
+            forMonth: document.getElementById('payForMonth').value,
+            mode: document.getElementById('payMode').value,
+            interest,
+            principal,
+            total,
+            remAfter: l.rem,
+            note: document.getElementById('payNote').value.trim()
+          });
+        }
+      } else {
+        l.rem = Math.max(0, (Number(l.rem) || 0) - principal);
+        state.payments.push({
+          id: 'P' + Date.now(),
+          loanId: l.id,
+          loanName: l.name,
+          date: document.getElementById('payDate').value,
+          forMonth: document.getElementById('payForMonth').value,
+          mode: document.getElementById('payMode').value,
+          interest,
+          principal,
+          total,
+          remAfter: l.rem,
+          note: document.getElementById('payNote').value.trim()
+        });
+      }
+
       closeModal('payModal');
       saveState();
-      showToast('Payment recorded & balance updated!');
+      showToast('Payment saved & balance updated!');
     }
 
     function shareWhatsApp(payId) {
@@ -1355,7 +1734,7 @@
       const l = state.loans.find(x => x.id === p.loanId);
       const msg = `*PAYMENT RECEIPT — DebtClear*%0A` +
         `Party: *${encodeURIComponent(p.loanName)}*%0A` +
-        `Date: ${encodeURIComponent(p.date)}%0A` +
+        `Date: ${encodeURIComponent(p.date)} (For: ${encodeURIComponent(p.forMonth || '')})%0A` +
         `Interest Paid: ₹${p.interest.toLocaleString('en-IN')}%0A` +
         `Principal Paid: ₹${p.principal.toLocaleString('en-IN')}%0A` +
         `*Total Paid: ₹${p.total.toLocaleString('en-IN')}* (${encodeURIComponent(p.mode)})%0A` +
@@ -1369,7 +1748,7 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Google Sheet Cloud Sync (FIXED: reads input box directly!)
+    // Google Sheet Cloud Sync with Safe Sync Guard
     function openCloudModal() {
       document.getElementById('gasUrlInput').value = cloud.url || DEFAULT_WEBAPP_URL;
       document.getElementById('autoSyncCheck').checked = cloud.autoSync !== false;
@@ -1407,6 +1786,10 @@
         if (notify) alert('Please paste your Google Apps Script Web App URL first.');
         return;
       }
+      if (state.isDemo || (state.loans || []).length === 0) {
+        if (notify) alert('Safe Sync Guard: Demo/empty data cannot overwrite your Google Sheet. Use "Pull / Load from Sheet" instead.');
+        return;
+      }
       setSyncStatus('syncing');
       try {
         await fetch(activeUrl, {
@@ -1433,7 +1816,8 @@
         rem: Number(l.rem ?? l.remainingPrincipal ?? l.remaining ?? l.balance ?? 0),
         rate: Number(l.rate ?? l.interestRate ?? l.monthlyRate ?? 0),
         dueDay: Number(l.dueDay ?? l.dueDate ?? 5),
-        startDate: l.startDate || l.date || '',
+        startMonth: l.startMonth || (l.startDate ? l.startDate.slice(0, 7) : getCurrentYM()),
+        priorArrearsMonths: Number(l.priorArrearsMonths || 0),
         phone: l.phone || l.mobile || '',
         notes: l.notes || l.note || l.remark || '',
         frozen: Boolean(l.frozen || l.isFrozen || l.status === 'frozen')
@@ -1452,6 +1836,7 @@
         const data = await res.json();
         const root = data && data.payload ? data.payload : data;
         if (root && Array.isArray(root.loans) && root.loans.length > 0) {
+          state.isDemo = false;
           state.loans = normalizeLoansArray(root.loans);
           state.payments = Array.isArray(root.payments) ? root.payments : [];
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1515,6 +1900,7 @@ function doPost(e) {
             alert('No loans found in this JSON file.');
             return;
           }
+          state.isDemo = false;
           state.loans = normalizeLoansArray(rawLoans);
           state.payments = Array.isArray(root.payments) ? root.payments : [];
           if (root.cloudWebAppUrl) {
@@ -1535,13 +1921,16 @@ function doPost(e) {
       renderKPIs();
       renderLoans();
       renderHistory();
+      if (!document.getElementById('view-register').classList.contains('hidden')) {
+        renderRegister();
+      }
       if (!document.getElementById('view-planner').classList.contains('hidden')) {
         renderPlanner();
       }
     }
 
     renderAll();
-    if (cloud.url && cloud.autoSync) {
+    if (cloud.url && cloud.autoSync && state.isDemo) {
       pullFromCloud(false);
     }
   </script>
